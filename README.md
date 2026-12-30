@@ -1,6 +1,9 @@
 # Rank-one convex planar energies with a volumetric–isochoric split: polyconvexity and quasiconvexity
 
-Siyuan Song. Paper: [`paper/split_paper.pdf`](paper/split_paper.pdf), source [`paper/split_paper.tex`](paper/split_paper.tex).
+[![Verify](https://github.com/ssong26/Planar_Split_Energy/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/ssong26/Planar_Split_Energy/actions/workflows/verify.yml?query=branch%3Amain)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25809010-blue)](https://doi.org/10.5281/zenodo.25809010)
+
+Siyuan Song. Paper: [`paper/split_paper.pdf`](paper/split_paper.pdf), source [`paper/split_paper.tex`](paper/split_paper.tex). Archived at Zenodo: [doi:10.5281/zenodo.25809010](https://doi.org/10.5281/zenodo.25809010).
 
 ## Results
 

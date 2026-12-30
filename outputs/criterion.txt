@@ -1,0 +1,2 @@
+formula (2.1) against matrices, largest relative difference 5.6e-07
+jets 3000 criterion false/true [1460, 1540] mismatches 0

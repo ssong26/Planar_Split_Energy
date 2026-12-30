@@ -1,0 +1,17 @@
+ok   second variation
+ok   (3.3)
+ok   (3.6), r'
+ok   (3.6)
+ok   numerator
+ok   denominator
+ok   equality
+ok   support
+ok   W_smooth
+ok   (3.10)
+ok   W_3b h1
+ok   W_3b h2
+ok   W_3b bracket
+ok   W_3b hat h1
+ok   W_3b hat h2
+ok   W_3b hat bracket
+ALL OK

@@ -1,0 +1,5 @@
+hom C2: largest relative decrease of kappa 184 base points, max -1.3e-51
+hom p>2 A 3174 base points, max 1.7e-13
+hom p>2 B 35 base points, max 2.5e-17
+hom p>2 C1 252 base points, max 3.2e-15
+hom p>2 C2 184 base points, max 4.5e-04

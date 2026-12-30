@@ -1,0 +1,2 @@
+aff admissible 900 base points; V not monotone in 100 of 100; max excess 1.3e-11
+aff control 900 base points; V not monotone in 100 of 100; max excess 4.4e-02

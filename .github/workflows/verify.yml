@@ -1,0 +1,53 @@
+name: Verify
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    name: Lean
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install elan
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Download the compiled Mathlib files
+        run: lake exe cache get
+      - name: Build
+        run: |
+          set -euo pipefail
+          lake build 2>&1 | tee "$RUNNER_TEMP/build.log"
+          if grep -q sorryAx "$RUNNER_TEMP/build.log"; then exit 1; fi
+      - name: Check the axioms
+        run: |
+          set -euo pipefail
+          lake env lean Check.lean | tee "$RUNNER_TEMP/axioms.log"
+          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' "$RUNNER_TEMP/axioms.log")" = 11
+          test "$(grep -c 'depends on axioms' "$RUNNER_TEMP/axioms.log")" = 11
+          echo "PASS: only standard axioms" >> "$GITHUB_STEP_SUMMARY"
+  checks:
+    name: Identities and numerical experiments
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: ./run_checks.sh
+      - run: tail -n 20 outputs/*.txt

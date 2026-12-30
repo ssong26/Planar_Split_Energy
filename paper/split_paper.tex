@@ -1,0 +1,982 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dx}{\,dx}
+\newcommand{\GL}{\mathrm{GL}^+(2)}
+\newcommand{\SO}{\mathrm{SO}(2)}
+\newcommand{\SL}{\mathrm{SL}(2)}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cof}{\operatorname{cof}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\sh}{^{\#}}
+\newcommand{\Mm}{\R^{2\times2}}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+
+\title{Rank-one convex planar energies with a volumetric--isochoric split: polyconvexity and quasiconvexity}
+\author{Siyuan Song\\[2pt]
+\small Providence, RI 02906, USA\\
+\small\href{mailto:songsiyuanxjtu@gmail.com}{\texttt{songsiyuanxjtu@gmail.com}}}
+\date{}
+\begin{document}\maketitle
+
+\begin{abstract}
+Let $\lambda_1\ge\lambda_2>0$ be the singular values of $F\in\GL$. We prove that an energy $W(F)=h(\lambda_1/\lambda_2)+f(\det F)$ with $f$ convex is polyconvex as soon as it is rank-one convex; nothing is assumed about $h$ except continuity. For $h$ of class $C^2$ both properties are equivalent to $h'\ge0$ and one explicit second-order inequality for $h$, into which $f$ enters only through one number. This answers a question left open by Voss, Martin, Ghiba and Neff and by Martin, Voss, Sander and Neff, and it confirms their conjecture that two particular energies of this type are polyconvex. The proof is elementary: rank-one convexity gives a second-order inequality for $h$, and $h$ is compared with an explicit one-parameter family of functions for which equality holds and which come from polyconvex functions $a(\lambda_1-\lambda_2)-m\det F$. We then extend the implication from rank-one convexity to quasiconvexity in two directions: to $(\det F)^a h(\lambda_1/\lambda_2)+f(\det F)$ with any real $a$ and any continuous $f$, and to $\varphi(\lambda_1)+\psi(\lambda_1)\lambda_2$. For $a>0$ and for the last class, all Lipschitz deformations with $\det\nabla u>0$ almost everywhere are admitted; for $a\le0$ this is not possible in general. These extensions use the recent theorem of Agazzi et al.\ on the truncated determinant and adapt a method of Vu-Le. Morrey's question for general isotropic energies on $\GL$, and for general functions of $2\times2$ matrices, is not decided here.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\paragraph{The question.} Let $W:\GL\to\R$ be the stored energy of a planar elastic body, where $\GL$ is the set of real $2\times2$ matrices with positive determinant. Three conditions on $W$ are used in the calculus of variations. \emph{Polyconvexity} \cite{Ball} says that $W(F)=G(F,\det F)$ with a convex function $G$ on $\Mm\times(0,\infty)$. \emph{Quasiconvexity} \cite{Morrey} says that a homogeneous deformation has the least energy among all deformations with the same affine boundary values. \emph{Rank-one convexity} says that $\tau\mapsto W(F+\tau H)$ is convex as long as $\det(F+\tau H)>0$, for every $H$ of rank one; for smooth $W$ this is ellipticity (the Legendre--Hadamard condition), and it can be checked pointwise. The three conditions are ordered,
+\[
+\text{polyconvex}\ \Longrightarrow\ \text{quasiconvex}\ \Longrightarrow\ \text{rank-one convex},
+\]
+and Morrey asked whether the last two are equivalent. They are not equivalent if the deformation has three or more components \cite{Sverak}. For $2\times2$ matrices the question is open.
+
+Throughout, $\lambda_1\ge\lambda_2>0$ are the singular values (principal stretches) of $F$, and
+\[
+t=\lambda_1/\lambda_2\ge1,\qquad z=\det F=\lambda_1\lambda_2 .
+\]
+In models of rubber-like solids the energy is often split into an isochoric and a volumetric part,
+\begin{equation}\label{split}
+W(F)=h(\lambda_1/\lambda_2)+f(\det F),\qquad h:[1,\infty)\to\R,\quad f:(0,\infty)\to\R .
+\end{equation}
+Voss, Martin, Ghiba and Neff \cite{VMGN} studied Morrey's question in this class. If $W$ is rank-one convex and smooth, at least one of $h$ and $f$ is convex. For convex $h$ they reduced the question to the single function
+\begin{equation}\label{magic}
+W^+_{\mathrm{magic}}(F)=\frac{\lambda_1}{\lambda_2}+2\log\lambda_2 ,
+\end{equation}
+and Astala, Faraco, Guerra, Koski and Kristensen \cite{AFGKK} proved that it is quasiconvex; hence rank-one convexity and quasiconvexity are equivalent in \eqref{split} if $h$ is convex \cite[Theorem~1.8]{AFGKK}. For convex $f$ and non-convex $h$ no such reduction to one function was found. In \cite{VMGN} three ``least'' rank-one convex candidates are given, among them
+\[
+W_{\mathrm{smooth}}(F)=\frac13\,\frac{\lambda_1}{\lambda_2}+\frac43\,\frac{\lambda_2}{\lambda_1}+\log\frac{\lambda_1}{\lambda_2}-\log\det F
+\]
+and the energy $W_{3b}(F)=h_{3b}(\lambda_1/\lambda_2)-\log\det F$ defined in \cite[(5.28)]{VMGN} by
+\begin{equation}\label{h3b}
+h_{3b}(t)=\tfrac12\big(u+\sqrt{u^2+6u}\,\big)+\log\big(4+u+\sqrt{u^2+6u}\,\big),\qquad u=t+\frac1t .
+\end{equation}
+The formula \cite[(5.27)]{VMGN}, from which (5.28) is derived there, has $\sqrt{u^2+8u+12}$ in place of $\sqrt{u^2+6u}$. The two do not agree. Formula (5.27) solves the differential equation \cite[(5.25)]{VMGN} that determines $W_{3b}$, and (5.28) does not; so (5.28) seems to contain a misprint. We write $\hat W_{3b}$ for the energy with (5.27), and we treat both. The authors write that ``it remains to show whether or not there exists a non-polyconvex representative'' \cite[Figure~2]{VMGN}, and in the same figure they conjecture that $W_{\mathrm{smooth}}$ and $W_{3b}$ are polyconvex; the question and the conjecture are repeated in \cite{MVSN}.
+
+\paragraph{Main result.}
+\begin{theorem}\label{main}
+Let $h:[1,\infty)\to\R$ be continuous and let $f:(0,\infty)\to\R$ be convex. If $W(F)=h(\lambda_1/\lambda_2)+f(\det F)$ is rank-one convex on $\GL$, then $W$ is polyconvex.
+\end{theorem}
+
+So a non-polyconvex representative does not exist. The proof also gives a test in one variable. For a convex function $f:(0,\infty)\to\R$ let
+\[
+c_f=\max\{c\ge0:\ z\mapsto f(z)+c\log z\ \text{is convex}\};\qquad c_f=\inf_{z>0}z^2f''(z)\quad\text{if } f\in C^2 .
+\]
+
+\begin{theorem}\label{crit}
+Let $h:[1,\infty)\to\R$ be continuous, and of class $C^2$ on $(1,\infty)$, let $f:(0,\infty)\to\R$ be convex, and let $c=c_f$. For $W(F)=h(\lambda_1/\lambda_2)+f(\det F)$ the following are equivalent:
+\begin{enumerate}[label=(\alph*)]
+\item $W$ is rank-one convex on $\GL$;
+\item $W$ is polyconvex;
+\item for all $t>1$ we have $h'(t)\ge0$ and
+\begin{equation}\label{test}
+t^2h''(t)+c\ \ge\ \frac{2\,\big(\max\{c\,(t+1)-t\,h'(t),\,0\}\big)^2}{(t+1)\,\big[\,t(t-1)\,h'(t)+2c\,(t+1)\big]},
+\end{equation}
+where the right side is read as $0$ if $c=0$.
+\end{enumerate}
+\end{theorem}
+
+The volumetric part enters only through the number $c_f$. For example, $f=\frac\kappa2(z-1)^2$ has $c_f=0$, and then \eqref{test} says that $h$ is convex; so a non-convex $h$ is never admissible with this $f$, however large $\kappa$ is. For $f=\frac\kappa4(z^2-1-2\log z)$, $\kappa>0$, we have $c_f=\frac\kappa2$. A pointwise criterion for the rank-one convexity of \eqref{split} is known \cite[Theorem~3.2]{VMGN}; it holds for all $h$ and $f$ of class $C^2$ and consists of four conditions, two of them with alternatives. The new points in Theorem~\ref{crit} are that for convex $f$ it reduces to \eqref{test} and $h'\ge0$, and that these already give polyconvexity.
+
+In Section~\ref{sec:two} we verify the criterion for these energies directly. So we obtain:
+
+\begin{corollary}\label{conj}
+The energies $W_{\mathrm{smooth}}$, $W_{3b}$ and $\hat W_{3b}$ are polyconvex.
+\end{corollary}
+
+For an energy \eqref{split} with convex volumetric part, ellipticity therefore gives polyconvexity, which is the convexity hypothesis in Ball's existence theory \cite{Ball}; no separate test of quasiconvexity is needed.
+
+\paragraph{Extensions.} Here \emph{quasiconvex on $\GL$} means the following: for every bounded connected Lipschitz domain $\Omega\subset\R^2$, every $F_0\in\GL$ and every Lipschitz map $u:\overline\Omega\to\R^2$ with $u=F_0x$ on $\partial\Omega$ and $\det\nabla u\ge\delta$ a.e.\ for some $\delta>0$ (which may depend on $u$),
+\begin{equation}\label{qc}
+\int_\Omega W(\nabla u)\dx\ \ge\ |\Omega|\,W(F_0).
+\end{equation}
+For continuous $W$ the integral is finite, because $\nabla u$ stays in a compact subset of $\GL$. If only $\det\nabla u>0$ is required, the integral must first be given a meaning. We say that $W$ is \emph{quasiconvex for all positive Jacobians} if
+\begin{itemize}
+\item $W$ is bounded from below on bounded subsets of $\GL$, so that the left side of \eqref{qc} is defined in $(-\infty,\infty]$ whenever $u$ is Lipschitz and $\det\nabla u>0$ a.e., and
+\item \eqref{qc} holds for every Lipschitz $u$ with $u=F_0x$ on $\partial\Omega$ and $\det\nabla u>0$ a.e.
+\end{itemize}
+Such a $W$ is quasiconvex in the sense of \cite[Definitions~1.1 and~1.4]{VMGN}, where $W=+\infty$ outside $\GL$ and all Lipschitz $u$ and all $F_0\in\Mm$ are admitted: a map with $\det\nabla u\le0$ on a set of positive measure has infinite energy, and if $\det F_0\le0$, both sides are $+\infty$, because $\int_\Omega\det\nabla u\dx=|\Omega|\det F_0$. A general bounded domain $\Omega$ is reduced to a ball by extending $u$ by $F_0x$. Polyconvex functions on $\GL$ are quasiconvex for all positive Jacobians, by Lemma~\ref{poly}(e).
+
+\begin{theorem}\label{hom}
+Let $a\in\R$, and let $h:[1,\infty)\to\R$ and $f:(0,\infty)\to\R$ be continuous. If
+\begin{equation}\label{W}
+W(F)=(\det F)^a\,h(\lambda_1/\lambda_2)+f(\det F)
+\end{equation}
+is rank-one convex on $\GL$, then $W$ is quasiconvex on $\GL$, and if $a>0$, it is quasiconvex for all positive Jacobians. If in addition $a=\tfrac12$, or $a\in\{0,1\}$ and $f$ is convex, then $W$ is polyconvex. For every other $a$ there is a rank-one convex $W$ of the form \eqref{W} with $f=0$ that is not polyconvex. For every $a\le0$ there is a rank-one convex $W$ of the form \eqref{W} that is not bounded from below on bounded subsets of $\GL$, so that the restriction $a>0$ cannot be omitted.
+\end{theorem}
+
+The first term in \eqref{W} is the general isotropic, positively $2a$-homogeneous function. Only the sum $W$ is assumed to be rank-one convex, not each term. With $f=0$ the theorem says that every continuous, isotropic, positively homogeneous, rank-one convex function on $\GL$, of any real degree, is quasiconvex on $\GL$. The same follows for a sum of two such functions of different degrees:
+
+\begin{corollary}\label{sum}
+Let $P$ and $Q$ be continuous, isotropic and positively homogeneous on $\GL$, of degrees $d<e$. If $P+Q$ is rank-one convex, then $P$ and $Q$ are both rank-one convex, and $P+Q$ is quasiconvex on $\GL$.
+\end{corollary}
+\begin{proof}
+For $\lambda>0$ the functions $\lambda^{-d}(P+Q)(\lambda F)=P+\lambda^{e-d}Q$ and $\lambda^{-e}(P+Q)(\lambda F)=\lambda^{d-e}P+Q$ are rank-one convex. Let $\lambda\to0$ in the first and $\lambda\to\infty$ in the second. Then apply Theorem~\ref{hom} with $f=0$ to $P$ and to $Q$.
+\end{proof}
+
+\begin{theorem}\label{aff}
+Let $\varphi,\psi:(0,\infty)\to\R$ be continuous. If $W(F)=\varphi(\lambda_1)+\psi(\lambda_1)\lambda_2$ is rank-one convex on $\GL$, then it is quasiconvex for all positive Jacobians. If $W(F)=\varphi(\lambda_2)+\psi(\lambda_2)\lambda_1$ is rank-one convex on $\GL$, then it is quasiconvex on $\GL$.
+\end{theorem}
+
+\begin{proposition}\label{one}
+Let $\varphi,\psi,f:(0,\infty)\to\R$ be continuous.
+\begin{enumerate}[label=(\roman*)]
+\item $W=\varphi(\lambda_1)+f(\det F)$ is rank-one convex on $\GL$ if and only if $f$ is convex and $\varphi$ is convex and nondecreasing.
+\item $W=\psi(\lambda_2)\lambda_1+f(\det F)$ is rank-one convex on $\GL$ if and only if $f$ and $\psi$ are convex and $y\mapsto\psi(y)/y$ is nonincreasing.
+\end{enumerate}
+In both cases $W$ is then polyconvex.
+\end{proposition}
+
+\paragraph{Relation to earlier work.} Theorem~\ref{main} contains the case $f=0$, which is due to Martin, Ghiba and Neff \cite{MGN}; the incompressible case is treated in \cite{GMN}. For connected compact isotropic \emph{sets} of $2\times2$ matrices, rank-one convexity implies polyconvexity \cite{CT,CDMR}; we do not see how to deduce Theorem~\ref{main} from this. We have not found Theorems~\ref{main} and~\ref{crit} in the literature.
+
+In Theorem~\ref{hom} the case $a=0$ with $h$ convex is due to \cite{AFGKK}, for homeomorphisms in $W^{1,1}$ with integrable distortion. For functions on the whole space $\Mm$ and $f=0$, several results are known. Dacorogna \cite{Dac95} showed that isotropic rank-one convex functions of degree one are convex. Guerra and Kristensen \cite{GK} treated nonnegative integrands at conformal matrices. Vu-Le \cite{VuLe} proved, with a formal proof in Lean, that every isotropic, positively $p$-homogeneous, rank-one convex function on $\Mm$ with $p>0$ is quasiconvex, and that the nonnegative ones are polyconvex if $p\ge2$; Barchiesi and Mantegazza \cite{BM} later gave another proof for $p>1$ and decided which of these functions are polyconvex. Bruno and Pasqualotto \cite{BP} treated invariant quartic polynomials. A function on $\GL$ need not extend to $\Mm$: $\lambda_1^{p+2}/\det F$ is an example. Theorem~\ref{hom} requires nothing outside $\GL$, allows all real degrees, and allows the volumetric term $f$. Its proof for $p>2$ (Sections~\ref{sec:big} and~\ref{sec:C2}) follows Vu-Le's method closely; the changes are that all rank-one segments stay in $\GL$ and that new polyconvex supports are used for $1\le p<2$. We have not found Theorems~\ref{hom} and~\ref{aff} in this generality. Proposition~\ref{one} is elementary, and we have not found it stated.
+
+Quasiconvexity in Theorems~\ref{hom} and~\ref{aff} rests on one outside result, the theorem of Agazzi et al.\ \cite[Theorem~1]{Agazzi} that the truncated determinant is quasiconvex; see Section~\ref{sec:radial}. Theorems~\ref{main} and~\ref{crit}, Proposition~\ref{one} and the polyconvexity statements for $a\in\{0,\frac12,1\}$ do not use it.
+
+\paragraph{Idea of the proof of Theorem~\ref{main}.} One may think of $f=-\log$. Rank-one convexity then gives \eqref{test} with $c=1$ for $h$, or, if $h$ is only continuous, for every $C^2$ function that touches $h$ from above. There is an explicit family of functions $M_\kappa(t)$, $\kappa\ge0$, which satisfy \eqref{test} with equality and for which $M_\kappa(\lambda_1/\lambda_2)-\log\det F$ is bounded from below by a polyconvex function $A+a(\lambda_1-\lambda_2)-m\det F$, with equality at a given point (for $\kappa>1$ a multiple of $\lambda_1/\lambda_2$ is added). By a maximum principle, $h-M_\kappa$ cannot be smaller on both sides of a point $t_0$ than at $t_0$, and a continuity argument in $\kappa$ gives a $\kappa$ for which $h-M_\kappa$ is smallest at $t_0$. So there is a polyconvex function below $W$ that touches it at a given point. No smoothing of $h$ or $f$ is needed.
+
+\paragraph{Limits.} The split makes the rank-one condition a condition in one variable. For a general isotropic energy $g(\lambda_1,\lambda_2)$ it is a system of partial differential inequalities in two variables, and the method does not apply. The scaling argument of Corollary~\ref{sum} isolates only the terms of lowest and highest degree, so we do not decide sums of three or more homogeneous terms. We also do not decide $W=\varphi(\lambda_1)+\psi(\lambda_1)\lambda_2+f(\det F)$. Here one cannot split off $f$: the energy $\lambda_1^4+3\lambda_1^3\lambda_2+2(\det F)^2$ is polyconvex, because $\sigma^4+3\sigma^2d+2d^2$ is convex and increasing in $\sigma$ for $\sigma,d>0$, but its first two terms are not rank-one convex; they violate $V\ge0$ in Lemma~\ref{UVl}.
+
+\section{Preliminaries}\label{sec:pre}
+
+\subsection{Notation}
+We write a matrix as $F\zeta=a_+\zeta+a_-\bar\zeta$ with $a_\pm\in\mathbb C\cong\R^2$. The operator norm is $|F|=|a_+|+|a_-|$, and $\det F=|a_+|^2-|a_-|^2$. For $F\in\GL$,
+\[
+\lambda_1=|a_+|+|a_-|,\qquad \lambda_2=|a_+|-|a_-| .
+\]
+The maps $F\mapsto a_\pm$ are linear, so $\lambda_1+\lambda_2=2|a_+|$ and $\lambda_1-\lambda_2=2|a_-|$ are restrictions to $\GL$ of convex functions on $\Mm$, and so is $\lambda_1$.
+
+\subsection{Rank-one convexity in terms of singular values}
+Let $W(F)=g(\lambda_1,\lambda_2)$ be smooth. At $F=\diag(x,y)$ with $x>y>0$,
+\begin{equation}\label{hess}
+\begin{aligned}
+D^2W[H,H]={}&g_{xx}H_{11}^2+2g_{xy}H_{11}H_{22}+g_{yy}H_{22}^2\\
+&+\frac{g_x-g_y}{2(x-y)}(H_{12}+H_{21})^2+\frac{g_x+g_y}{2(x+y)}(H_{12}-H_{21})^2 .
+\end{aligned}
+\end{equation}
+A matrix $H\ne0$ has rank one if and only if $H_{11}H_{22}=H_{12}H_{21}$. We use four choices of $H$ in \eqref{hess}. If $W$ is rank-one convex, then
+\begin{align}
+&g_{xx}\ge0,\qquad g_{yy}\ge0, \label{r1}\\
+&x g_x-y g_y\ge0, \label{r2}\\
+&g_{xx}\xi^2+\frac{g_{yy}}{\xi^2}-2g_{xy}+\frac{2(g_x+g_y)}{x+y}\ge0\qquad(\xi\neq0), \label{r3}\\
+&g_{xx}\xi^2+\frac{g_{yy}}{\xi^2}+2g_{xy}+\frac{2(g_x-g_y)}{x-y}\ge0\qquad(\xi\neq0). \label{r4}
+\end{align}
+These come from $H=e_i\otimes e_i$; from $H=e_1\otimes e_2$, for which the sum of the last two coefficients in \eqref{hess} is $(xg_x-yg_y)/(x^2-y^2)$; from $H_{12}=1$, $H_{21}=-1$, $H_{11}=\xi$, $H_{22}=-1/\xi$; and from $H_{12}=H_{21}=1$, $H_{11}=\xi$, $H_{22}=1/\xi$. Inequality \eqref{r2} is the Baker--Ericksen inequality; conditions of this kind go back to Knowles and Sternberg \cite{KS}.
+
+\subsection{Polyconvex functions}
+
+\begin{lemma}\label{poly}
+\begin{enumerate}[label=(\alph*)]
+\item Every point $(X,d)$ with $X\in\Mm$, $d>0$ is the midpoint of two points $(F_i,\det F_i)$ with $F_i\in\GL$.
+\item Let $(W_i)$ be polyconvex functions on $\GL$ such that $W=\sup_iW_i$ is finite on $\GL$. Then $W$ is polyconvex.
+\item Let $W_n$ be polyconvex on $\GL$ and $W_n\to W$ pointwise, with $W$ finite. Then $W$ is polyconvex.
+\item If $e:[1,\infty)\to\R$ is convex and nondecreasing, then $e(\lambda_1/\lambda_2)$ is polyconvex.
+\item If $W$ is polyconvex, then \eqref{qc} holds for every Lipschitz $u$ with $u=F_0x$ on $\partial\Omega$ and $\det\nabla u>0$ a.e.; the left side may be $+\infty$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The determinant is a quadratic form of signature $(2,2)$ on $\Mm$. The space $\{M:\cof X\cdot M=0\}$ has dimension at least $3$, so it meets every two-dimensional subspace in a nonzero vector, and $\det$ takes both signs on it. Hence it contains $M$ with $\det M=d-\det X$. Then $\det(X\pm M)=\det X\pm\cof X\cdot M+\det M=d$, so $F_{1,2}=X\pm M$ are as required.
+
+(b) Let $W_i(F)=G_i(F,\det F)$ with $G_i$ convex, and $G=\sup_iG_i$. By (a), $G_i(X,d)\le\frac12(W(F_1)+W(F_2))$ for all $i$, so $G$ is finite. It is convex, and $G(F,\det F)=W(F)$.
+
+(c) Let $W_n(F)=G_n(F,\det F)$ and $G=\limsup_nG_n$. As in (b), $G<\infty$ everywhere. An upper limit of convex functions which is nowhere $+\infty$ satisfies the convexity inequality, with values in $[-\infty,\infty)$. If it were $-\infty$ at one point of the open convex set $\Mm\times(0,\infty)$, it would be $-\infty$ everywhere. But $G(F,\det F)=W(F)$ is finite. So $G$ is finite and convex.
+
+(d) Put $e(s)=e(1)$ for $s<1$; then $e$ is convex and nondecreasing on $\R$. The function $(X,d)\mapsto|X|^2/d$ is convex on $\Mm\times(0,\infty)$, because $(r,d)\mapsto r^2/d$ is convex and nondecreasing in $r\ge0$. So $e(|X|^2/d)$ is convex, and on $\GL$ we have $|F|^2/\det F=\lambda_1/\lambda_2$.
+
+(e) Let $W(F)=G(F,\det F)$. The convex function $G$ has a supporting affine function at $(F_0,\det F_0)$. Integrate it, and use $\int_\Omega\nabla u\dx=|\Omega|F_0$ and $\int_\Omega\det\nabla u\dx=|\Omega|\det F_0$.
+\end{proof}
+
+\subsection{Smoothing}\label{sec:smooth}
+Let $W$ be continuous, rank-one convex and of the form \eqref{W}. Let $\mu$ be the Haar measure of $\SL$, which is invariant from both sides. Take smooth nonnegative kernels $\kappa_\eps$ on $\SL$ and $\rho_\eps$ on $(0,\infty)$ with integral one and compact supports that shrink to $\SO$ and to $\{1\}$; let $\kappa_\eps$ be invariant under $\SO$ from both sides, which is achieved by averaging over $\SO\times\SO$. Set
+\[
+W_\eps(F)=\int_0^\infty\!\!\int_{\SL}W(bAF)\,\kappa_\eps(A)\,\rho_\eps(b)\,d\mu(A)\,db .
+\]
+Each function $F\mapsto W(bAF)$ is rank-one convex, so $W_\eps$ is rank-one convex. Since $\det(bAF)=b^2\det F$, and since the ratio of the singular values does not depend on $b$,
+\[
+W_\eps=(\det F)^ah_\eps(\lambda_1/\lambda_2)+f_\eps(\det F),\qquad f_\eps(z)=\int f(b^2z)\rho_\eps(b)\,db,
+\]
+with $f_\eps$ smooth. Write $t(F)$ for $\lambda_1/\lambda_2$ and $\hat F=F/\sqrt{\det F}$. The substitution $A\to A\hat F^{-1}$ gives, up to the constant factor $\int b^{2a}\rho_\eps\,db$,
+\[
+h_\eps(t(F))=\int_{\SL}h(t(A))\,\kappa_\eps(A\hat F^{-1})\,d\mu(A),
+\]
+which is smooth in $F$. On the curve $F=\diag(\tau,1)$ this shows that $h_\eps$ is smooth on $[1,\infty)$, up to the end point $1$. Finally $W_\eps\to W$ uniformly on compact subsets of $\GL$.
+
+If $u$ is Lipschitz and $\det\nabla u\ge\delta>0$, then $\nabla u$ takes its values in a compact subset of $\GL$, so \eqref{qc} for $W_\eps$ implies \eqref{qc} for $W$. Polyconvexity passes to the limit by Lemma~\ref{poly}(c). \emph{Hence in the proof of Theorem~\ref{hom}, except for the statement on positive Jacobians, we may assume that $h$ and $f$ are smooth.} That statement is proved in Section~\ref{sec:pos}.
+
+\subsection{The inverse map}
+\begin{lemma}\label{inv}
+Let $\Omega$ be a bounded Lipschitz domain, $F_0\in\GL$, and let $u$ be Lipschitz on $\overline\Omega$ with $u=F_0x$ on $\partial\Omega$ and $\det\nabla u>0$ a.e.; put $u=F_0x$ outside $\Omega$. Then almost every $y\in\R^2$ has exactly one preimage $w(y)$ under $u$. The map $w$ belongs to $W^{1,1}_{\mathrm{loc}}(\R^2;\R^2)$, and $w(y)=F_0^{-1}y$ for a.e.\ $y\notin F_0\Omega$. For a.e.\ $y$ we have $\nabla w(y)=(\nabla u)^{-1}(w(y))$, and for every Borel function $g:\GL\to[0,\infty]$
+\begin{equation}\label{cov}
+\int_\Omega g\big((\nabla u)^{-1}\big)\det\nabla u\dx=\int_{F_0\Omega}g(\nabla w)\,dy .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $J=\det\nabla u$. The extended $u$ is Lipschitz and proper, and it equals $F_0x$ near infinity; so $\int_{\R^2}\zeta(u)J\dx=\int_{\R^2}\zeta\,dy$ for $\zeta\in C_c^\infty(\R^2)$ (degree formula). By the area formula the left side is $\int\zeta(y)\,\#u^{-1}(y)\,dy$. Hence $\#u^{-1}(y)=1$ for a.e.\ $y$. The set where $u$ is not differentiable or $J\le0$ has measure zero, and so has its image. So $w$ is defined a.e., it is measurable and locally bounded, and $J(w(y))>0$ for a.e.\ $y$. A point $y\notin F_0\overline\Omega$ has the preimage $F_0^{-1}y$, and a point of $F_0\Omega$ has no preimage outside $\Omega$. This gives the statement on $w$ outside $F_0\Omega$, and \eqref{cov}, with $(\nabla u)^{-1}\circ w$ in place of $\nabla w$, is the area formula.
+
+It remains to compute the weak derivative. Let $C=\cof\nabla u$, so $C^{T}=J(\nabla u)^{-1}$; its rows are bounded and divergence free in the sense of distributions, because they are rotated gradients. By density this may be tested with Lipschitz functions of compact support, such as $x_i\,\zeta(u)$ below. For $\zeta\in C_c^\infty(\R^2)$ we have $\sum_kC_{jk}\partial_k(\zeta\circ u)=J\,(\partial_j\zeta)\circ u$ a.e., so
+\begin{align*}
+\int w_i\,\partial_j\zeta\,dy&=\int x_i\,(\partial_j\zeta)(u)\,J\dx=\int x_i\sum_kC_{jk}\,\partial_k(\zeta\circ u)\dx\\
+&=-\int C_{ji}\,\zeta(u)\dx=-\int\big((\nabla u)^{-1}\big)_{ij}(w)\,\zeta\,dy .
+\end{align*}
+The function $(\nabla u)^{-1}\circ w$ is locally integrable, because $C$ is locally bounded.
+\end{proof}
+
+\subsection{The Shield transformation}
+For $W:\GL\to\R$ let $W\sh(F)=\det F\;W(F^{-1})$; see \cite{VMGN,AFGKK}. Clearly $(W\sh)\sh=W$.
+
+\begin{lemma}\label{shield}
+If $W$ is rank-one convex, polyconvex, or quasiconvex on $\GL$ (and continuous), then so is $W\sh$.
+\end{lemma}
+\begin{proof}
+\emph{Rank-one convexity.} Let $H$ have rank one and $F_\tau=F+\tau H$. Then $D(\tau)=\det F_\tau$ is affine in $\tau$ and $F_\tau^{-1}=F^{-1}-\frac{\tau\det F}{D(\tau)}F^{-1}HF^{-1}$. So $W\sh(F_\tau)=D(\tau)\,k(\tau/D(\tau))$, where $k$ is the restriction of $W$ to a rank-one line, hence convex. The perspective function $(\tau,D)\mapsto D\,k(\tau/D)$ is convex, and it is composed with an affine map.
+
+\emph{Polyconvexity.} If $W(F)=G(F,\det F)$, then $W\sh(F)=d\,G(\adj F/d,1/d)$ with $d=\det F$, and $\adj F$ is linear in $F$. This is again a perspective function of $G$ composed with a linear map.
+
+\emph{Quasiconvexity.} Let $u$ be as in \eqref{qc}, and let $w$ be the map of Lemma~\ref{inv}. Since $\det\nabla u\ge\delta$, the matrices $(\nabla u)^{-1}$ are bounded. So $w$ has a Lipschitz representative, which equals $F_0^{-1}y$ outside $F_0\Omega$ and on its boundary, and $\det\nabla w=1/J(w)$ is bounded from below by a positive constant. All values of $\nabla w$ lie in a compact subset of $\GL$, where $W$ is bounded. By \eqref{cov} with $g=W+\text{const}$ there,
+\[
+\int_\Omega W\sh(\nabla u)\dx=\int_{F_0\Omega}W(\nabla w)\,dy\ge|F_0\Omega|\,W(F_0^{-1})=|\Omega|\,W\sh(F_0).\qedhere
+\]
+\end{proof}
+
+If $W$ has the form \eqref{W}, then, since $\lambda_1/\lambda_2$ is the same for $F$ and $F^{-1}$,
+\begin{equation}\label{shW}
+W\sh=(\det F)^{1-a}h(\lambda_1/\lambda_2)+f\sh(\det F),\qquad f\sh(z)=z f(1/z).
+\end{equation}
+The function $f\sh$ is convex if and only if $f$ is convex.
+
+\subsection{Quasiconvex functions from radial integrals}\label{sec:radial}
+In this subsection and in Sections \ref{sec:small}--\ref{sec:aff} we use, for all $F\in\Mm$,
+\[
+\sigma=|a_+|+|a_-|=|F|,\qquad \delta=|a_+|-|a_-|,\qquad \sigma\delta=\det F ;
+\]
+on $\GL$ these are $\lambda_1$ and $\lambda_2$. For $R>0$ let $L_R(F)=\det F$ if $|F|\le R$, and $L_R(F)=2R|a_+|-R^2$ if $|F|>R$. Agazzi et al.\ \cite[Theorem~1]{Agazzi} proved that $L_1$ is quasiconvex on $\Mm$; a formalisation of their proof in Lean is referred to in \cite{VuLe}, and a proof is also included in \cite{BM}. By scaling so is $L_R$. Their test functions are smooth and periodic; Lipschitz test functions with affine boundary values follow by periodic extension and mollification: the gradients stay bounded and converge a.e., and $L_R$ is continuous. By symmetry the same holds with $a_+$ and $a_-$ exchanged and $\det$ replaced by $-\det$. A function on $\Mm$ is called quasiconvex below if \eqref{qc} holds for all Lipschitz $u$ and all $F_0\in\Mm$, without condition on the determinant.
+
+\begin{lemma}[{\cite[Proposition~6.8]{VuLe}}]\label{radial}
+Let $N:[0,\infty)\to\R$ be continuous and convex with $N(0)\le0$, and let $e=\pm1$. Then
+\begin{equation}\label{Psi}
+\Psi^e_N(F)=(\sigma+e\delta)N(\sigma)-2\int_0^\sigma N(r)\,dr
+\end{equation}
+is quasiconvex on $\Mm$.
+\end{lemma}
+\begin{proof}
+For $N=n_0+n_1r$ we have $\Psi^e_N=-n_0(\sigma-e\delta)+en_1\det F$. Here $\sigma-e\delta$ is $2|a_-|$ or $2|a_+|$, a convex function, and $-n_0\ge0$; so $\Psi^e_N$ is polyconvex. For $N=(r-R)_+$ we have $\Psi^e_N=0$ if $\sigma\le R$ and $\Psi^e_N=(\sigma-R)(R+e\delta)$ if $\sigma>R$. For $e=-1$ this is $L_R-\det F$, which is quasiconvex; for $e=1$ exchange $a_+$ and $a_-$. On an interval $[0,R_0]$ a general $N$ is a uniform limit of its piecewise linear interpolants. These are sums of an affine function with $n_0=N(0)$ and nonnegative multiples of functions $(r-R)_+$. The gradient of a Lipschitz map is bounded, so one can pass to the limit in \eqref{qc}.
+\end{proof}
+
+We need three examples. For $p>0$ let
+\begin{equation}\label{Bp}
+\gamma=\frac{|p-2|}{p},\qquad B_p(F)=\sigma^p\Big(\gamma+\frac\delta\sigma\Big),\qquad \tilde B_p(F)=\sigma^p\Big(\gamma-\frac\delta\sigma\Big).
+\end{equation}
+\begin{itemize}
+\item For $p>2$ take $N=r^{p-1}$, $e=1$; for $1<p<2$ take $N=-r^{p-1}$, $e=-1$. In both cases $\Psi^e_N=B_p$, the function of Burkholder. So $B_p$ is quasiconvex, and so is its reflection $\tilde B_p$. For $p=1$ we have $B_1=2|a_+|$ and $\tilde B_1=2|a_-|$, which are convex. The function $\sigma^p$ is convex for $p\ge1$.
+\item For $N=2r\log r$ and $e=-1$ we get $\Psi^{-1}_N=\sigma^2-2\det F\,\log\sigma$. If $F\in\GL$, then $F^{-1}$ has norm $1/\lambda_2$ and determinant $1/z$, so
+\begin{equation}\label{magicsh}
+\det F\;\Psi^{-1}_N(F^{-1})=\frac{\lambda_1\lambda_2}{\lambda_2^2}+2\log\lambda_2=W^+_{\mathrm{magic}}(F).
+\end{equation}
+By Lemma~\ref{shield}, $W^+_{\mathrm{magic}}$ is quasiconvex on $\GL$. This is \cite[Corollary~1.7]{AFGKK}; the present derivation is a variant of theirs.
+\end{itemize}
+
+\section{Convex volumetric part: proof of Theorem \ref{main}}\label{sec:main}
+
+We work with $h$ and $f$ as they are, without smoothing. For $c\ge0$, $t>1$ and $p\ge0$ let
+\[
+R_c(t,p)=\frac{2\,\big(\max\{c\,(t+1)-t\,p,\,0\}\big)^2}{(t+1)\,\big[\,t(t-1)\,p+2c\,(t+1)\big]},
+\]
+and $R_0(t,0)=0$. So \eqref{test} says $t^2h''+c\ge R_c(t,h')$.
+We say that $h$ \emph{satisfies $(\mathrm T_c)$} if for every $t_0>1$ and every function $U$ of class $C^2$ near $t_0$ with $U\ge h$ near $t_0$ and $U(t_0)=h(t_0)$ we have
+\begin{equation}\label{Tc}
+U'(t_0)\ge0,\qquad t_0^2U''(t_0)+c\ \ge\ R_c\big(t_0,U'(t_0)\big).
+\end{equation}
+In short, \eqref{test} is required only of $C^2$ functions that touch $h$ from above. If $h$ is $C^2$ on $(1,\infty)$, then $(\mathrm T_c)$ holds if and only if $h'\ge0$ and \eqref{test} hold for all $t>1$: one may take $U=h$, and conversely $U'(t_0)=h'(t_0)$ and $U''(t_0)\ge h''(t_0)$.
+
+\subsection{The rank-one condition}
+
+\begin{lemma}\label{mono}
+If $W=h(\lambda_1/\lambda_2)+f(\det F)$ is rank-one convex on $\GL$, then $h$ is nondecreasing.
+\end{lemma}
+\begin{proof}
+On the line $I+\tau e_1\otimes e_2$ the determinant is $1$, so $\tau\mapsto h(\lambda_1/\lambda_2)$ is convex. It is even, hence nondecreasing for $\tau\ge0$. Since $\lambda_1^2+\lambda_2^2=2+\tau^2$ and $\lambda_1\lambda_2=1$, we have $\lambda_1-\lambda_2=|\tau|$, and $\lambda_1/\lambda_2$ increases continuously from $1$ to $\infty$ as $\tau$ runs from $0$ to $\infty$.
+\end{proof}
+
+\begin{lemma}\label{ftouch}
+Let $f$ be convex and $c\ge0$, and suppose that $f+c\log z$ is not convex on $(0,\infty)$. Then there are $z_0>0$ and a function $V$ of class $C^2$ on $(0,\infty)$ with $V\ge f$ near $z_0$, $V(z_0)=f(z_0)$ and $z_0^2V''(z_0)<c$.
+\end{lemma}
+\begin{proof}
+Let $g=f+c\log z$; it is continuous. There are $0<z_1<z_2$ such that the affine function $\ell$ with $\ell=g$ at $z_1$ and $z_2$ satisfies $\ell<g$ at some point between them. For small $\eps>0$ the function $g-\ell+\eps(z-z_1)^2$ is larger at this point than at $z_1$ and $z_2$. So it has a maximum $M$ over $[z_1,z_2]$ at an interior point $z_0$. The function $V=M+\ell-\eps(z-z_1)^2-c\log z$ has the required properties, because $V''(z_0)=-2\eps+c/z_0^2$.
+\end{proof}
+
+\begin{proposition}\label{nec}
+Let $f$ be convex, let $c>c_f$, and let $W=h(\lambda_1/\lambda_2)+f(\det F)$ be rank-one convex on $\GL$. Then $h$ satisfies $(\mathrm T_c)$.
+\end{proposition}
+\begin{proof}
+Let $U$ touch $h$ from above at $t_0>1$ as in the definition of $(\mathrm T_c)$. By the definition of $c_f$, the function $f+c\log z$ is not convex; let $z_0$ and $V$ be as in Lemma~\ref{ftouch}, and $\phi=z_0^2V''(z_0)<c$. Let $x>y>0$ with $x/y=t_0$, $xy=z_0$, and $F_0=\diag(x,y)$. The function $\overline W=U(\lambda_1/\lambda_2)+V(\det F)$ is of class $C^2$ near $F_0$, because $\lambda_1\ne\lambda_2$ there. We have $\overline W\ge W$ near $F_0$, with equality at $F_0$. If $H$ has rank one, then for small $\tau$
+\[
+2\overline W(F_0)=2W(F_0)\le W(F_0+\tau H)+W(F_0-\tau H)\le\overline W(F_0+\tau H)+\overline W(F_0-\tau H),
+\]
+so $D^2\overline W(F_0)[H,H]\ge0$. We insert two matrices $H$ in \eqref{hess}, with $g(x,y)=U(x/y)+V(xy)$. Write $t=t_0$, $p=U'(t_0)$, $r=U''(t_0)$.
+
+First, $H=e_1\otimes e_2$ gives \eqref{r2}. Here $xg_x-yg_y=2tp$, so $p\ge0$.
+
+Second, let $0\le Y\le1$ and
+\begin{equation}\label{HY}
+H=\begin{pmatrix}(1-Y)\,x&b\\-b&-Y\,y\end{pmatrix},\qquad b=\sqrt{Y(1-Y)\,xy},
+\end{equation}
+which has determinant $0$. A direct computation gives
+\[
+x^2g_{xx}=t^2r+\phi,\qquad y^2g_{yy}=t^2r+2tp+\phi,\qquad xy\Big(\frac{g_x+g_y}{x+y}-g_{xy}\Big)=t^2r+\frac{2tp}{t+1}-\phi .
+\]
+So the inequality $D^2\overline W(F_0)[H,H]\ge0$ reads
+\[
+t^2r+\phi\,(1-2Y)^2+2tp\,Y^2+\frac{4tp}{t+1}\,Y(1-Y)\ \ge\ 0 .
+\]
+We replace $\phi$ by the larger number $c$ and collect the powers of $Y$. With $D=t(t-1)p+2c(t+1)>0$ the result is
+\begin{equation}\label{Yineq}
+t^2r+c\ \ge\ \frac{4\,\big(c(t+1)-tp\big)\,Y-2D\,Y^2}{t+1}.
+\end{equation}
+Take $Y=\max\{c(t+1)-tp,0\}/D$; this number lies in $[0,\frac12]$. Then the right side is $R_c(t,p)$.
+\end{proof}
+
+The choice of $Y$ maximises the right side of \eqref{Yineq}.
+
+\subsection{Extremal functions}
+For $0\le\kappa\le1$ and $t\ge1$ let $r=r_\kappa(t)\ge1$ be the solution of
+\begin{equation}\label{rk}
+\frac{(r-1)^2}{r}=\kappa\,\frac{(t-1)^2}{t} .
+\end{equation}
+It is unique, because $(r-1)^2/r$ increases from $0$ to $\infty$ on $[1,\infty)$; also $r_\kappa(t)\le t$, $r_0=1$ and $r_1(t)=t$. Put
+\begin{equation}\label{M}
+M_\kappa(t)=\log r_\kappa(t)+r_\kappa(t)\quad(0\le\kappa\le1),\qquad M_\kappa(t)=\log t+\kappa t\quad(\kappa\ge1).
+\end{equation}
+The two definitions agree for $\kappa=1$, and $M_0=1$. The function $(\kappa,t)\mapsto M_\kappa(t)$ is continuous on $[0,\infty)\times[1,\infty)$, and $M_\kappa$ is smooth on $(1,\infty)$.
+
+\begin{lemma}\label{Meq}
+For all $\kappa\ge0$ and $t>1$ we have $M_\kappa'\ge0$ and $t^2M_\kappa''+1=R_1(t,M_\kappa')$.
+\end{lemma}
+\begin{proof}
+Let $\kappa\le1$. For $\kappa=0$ we have $r=1$; for $\kappa>0$ we take the logarithmic derivative of \eqref{rk}. In both cases
+\begin{equation}\label{rprime}
+r'=\frac{r(r-1)}{r+1}\cdot\frac{t+1}{t(t-1)},\qquad\text{hence}\qquad p:=M_\kappa'=\Big(\frac1r+1\Big)r'=\frac{(r-1)(t+1)}{t(t-1)}\ge0 .
+\end{equation}
+It follows that
+\[
+t+1-tp=\frac{(t+1)(t-r)}{t-1}\ge0,\qquad t(t-1)p+2(t+1)=(t+1)(r+1),
+\]
+so $R_1(t,p)=\dfrac{2(t-r)^2}{(t-1)^2(r+1)}$. Differentiating $p$ and inserting $r'$, one finds the same value for $t^2M_\kappa''+1$.
+
+Let $\kappa\ge1$. Then $M_\kappa'=\frac1t+\kappa$ and $t^2M_\kappa''+1=0$. Since $t+1-tM_\kappa'=t(1-\kappa)\le0$, also $R_1(t,M_\kappa')=0$.
+\end{proof}
+
+\begin{lemma}\label{Msup}
+For every $\kappa\ge0$ and $F_0\in\GL$ there is a polyconvex function $P$ with $P\le M_\kappa(\lambda_1/\lambda_2)-\log\det F$ on $\GL$ and equality at $F_0$.
+\end{lemma}
+\begin{proof}
+Let $t_0$, $z_0$ be the values at $F_0$. First let $\kappa\le1$. Put $m=r_\kappa(t_0)/z_0$ and
+\begin{equation}\label{P}
+P(F)=\log m+2+2\sqrt{\kappa m}\,(\lambda_1-\lambda_2)-m\det F .
+\end{equation}
+This is polyconvex, because $\lambda_1-\lambda_2=2|a_-|$. For $F\in\GL$ let $r=r_\kappa(t)$ and $y=\sqrt{mz/r}$. Since $(\lambda_1-\lambda_2)^2=z(t-1)^2/t$, equation \eqref{rk} gives $\sqrt{\kappa m}\,(\lambda_1-\lambda_2)=(r-1)y$. Moreover $mz=ry^2$ and $\log z=\log r+2\log y-\log m$. Therefore
+\[
+M_\kappa(t)-\log z-P(F)=r-2\log y-2-2(r-1)y+ry^2=r(y-1)^2+2(y-1-\log y)\ \ge\ 0 .
+\]
+At $F_0$ we have $y=1$, and equality holds.
+
+For $\kappa>1$ we have $M_\kappa=M_1+(\kappa-1)t$. Add $(\kappa-1)\lambda_1/\lambda_2$ to the function $P$ for $\kappa=1$; by Lemma~\ref{poly}(d) the sum is polyconvex.
+\end{proof}
+
+\subsection{Comparison}
+
+\begin{lemma}\label{comp}
+Let $h:[1,\infty)\to\R$ be continuous and nondecreasing, and let it satisfy $(\mathrm T_1)$. Then for every $t_0\ge1$ there is $\kappa\ge0$ such that
+\begin{equation}\label{below}
+h(t)\ \ge\ h(t_0)+M_\kappa(t)-M_\kappa(t_0)\qquad\text{for all }t\ge1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Step 1. For each $\kappa\ge0$, \eqref{below} holds for all $t\in[1,t_0]$ or for all $t\ge t_0$.} Otherwise there are $t_1<t_0<t_2$ such that the function $h-M_\kappa$ is smaller at $t_1$ and at $t_2$ than at $t_0$. For small $\eps>0$ the same is true of $h-M_\kappa+\eps t^2$. So this function has a maximum over $[t_1,t_2]$ at an interior point $s>1$. Up to a constant, $U=M_\kappa-\eps t^2$ touches $h$ from above at $s$. By $(\mathrm T_1)$, $p=M_\kappa'(s)-2\eps s\ge0$ and
+\[
+s^2M_\kappa''(s)-2\eps s^2+1\ \ge\ R_1(s,p)\ \ge\ R_1\big(s,M_\kappa'(s)\big)=s^2M_\kappa''(s)+1 .
+\]
+Here we used that $R_1(s,\cdot)$ is nonincreasing on $[0,\infty)$, since its numerator is nonincreasing and its denominator is increasing; the last equality is Lemma~\ref{Meq}. This is a contradiction.
+
+\emph{Step 2.} Let $A$ be the set of all $\kappa\ge0$ such that \eqref{below} holds on $[1,t_0]$, and $B$ the set of all $\kappa\ge0$ such that it holds on $[t_0,\infty)$. Both are closed, because $M_\kappa(t)$ is continuous in $\kappa$, and $A\cup B=[0,\infty)$ by Step~1. Since $M_0$ is constant and $h$ is nondecreasing, $0\in B$. For $\kappa\ge1$ we have $M_\kappa(t_0+1)-M_\kappa(t_0)>\kappa$, so $\kappa\notin B$ if also $\kappa\ge h(t_0+1)-h(t_0)$; hence $A$ is not empty. Since $[0,\infty)$ is connected, there is $\kappa\in A\cap B$.
+\end{proof}
+
+\begin{proposition}\label{log}
+Let $h:[1,\infty)\to\R$ be continuous and nondecreasing, let $c>0$, and let $h$ satisfy $(\mathrm T_c)$. Then $h(\lambda_1/\lambda_2)-c\log\det F$ is polyconvex.
+\end{proposition}
+\begin{proof}
+Since $R_c(t,cp)=c\,R_1(t,p)$, the function $h/c$ satisfies $(\mathrm T_1)$; so we may assume $c=1$. Let $F_0\in\GL$ and $t_0=\lambda_1/\lambda_2$ at $F_0$. Take $\kappa$ from Lemma~\ref{comp} and $P$ from Lemma~\ref{Msup}. Then
+\[
+h(\lambda_1/\lambda_2)-\log\det F\ \ge\ h(t_0)-M_\kappa(t_0)+P(F)\qquad\text{on }\GL,
+\]
+with equality at $F_0$. The right side is polyconvex. By Lemma~\ref{poly}(b) the left side, as the supremum of these functions over all $F_0$, is polyconvex.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{main}}
+The set in the definition of $c_f$ contains $0$. It is closed, and it is bounded, because otherwise $\log z=\lim_{c\to\infty}c^{-1}(f+c\log z)$ would be convex. So $c_f$ is well defined, and $f+c_f\log z$ is convex.
+
+Let $W=h(\lambda_1/\lambda_2)+f(\det F)$ be rank-one convex. By Lemma~\ref{mono} and Proposition~\ref{nec}, $h$ is nondecreasing and satisfies $(\mathrm T_c)$ for every $c>c_f$. By Proposition~\ref{log}, for these $c$ the function
+\[
+W_c=\big(h(\lambda_1/\lambda_2)-c\log z\big)+\big(f(z)+c_f\log z\big),\qquad z=\det F,
+\]
+is polyconvex. As $c\to c_f$, $W_c\to W$ pointwise, and Lemma~\ref{poly}(c) shows that $W$ is polyconvex.\hfill$\square$
+
+\subsection{Proof of Theorem \ref{crit}}
+Polyconvex functions are rank-one convex, and (a) implies (b) by Theorem~\ref{main}. Let $h$ be of class $C^2$ on $(1,\infty)$ and $c=c_f$.
+
+\emph{(a) implies (c).} By Proposition~\ref{nec} with $U=h$, for every $t>1$ and every $c'>c$ we have $h'(t)\ge0$ and $t^2h''(t)+c'\ge R_{c'}(t,h'(t))$. Let $c'\to c$. If $c>0$, then $R_{c'}(t,h')\to R_c(t,h')$ and \eqref{test} follows. If $c=0$, then $R_{c'}\ge0$ gives $t^2h''\ge0$, which is \eqref{test}, because the right side of \eqref{test} is then $0$.
+
+\emph{(c) implies (b).} Write $W=\big(h(\lambda_1/\lambda_2)-c\log z\big)+\big(f+c\log z\big)$; the second bracket is a convex function of $z$. If $c=0$, then (c) says that $h$ is convex and nondecreasing, and Lemma~\ref{poly}(d) applies. If $c>0$, then $h$ satisfies $(\mathrm T_c)$ and is nondecreasing, and Proposition~\ref{log} applies.\hfill$\square$
+
+\subsection{The energies of Corollary \ref{conj}}\label{sec:two}
+Here $f=-\log z$ and $c_f=1$. By Theorem~\ref{crit} it is enough to show that $h'\ge0$ and that
+\begin{equation}\label{Scrit}
+\mathcal S:=(t^2h''+1)(t+1)\big[t(t-1)h'+2(t+1)\big]-2\,(t+1-th')^2\ \ge\ 0\qquad(t>1),
+\end{equation}
+because this implies \eqref{test} with $c=1$.
+
+\paragraph{The energy $W_{\mathrm{smooth}}$.} Here $h=\frac t3+\frac4{3t}+\log t$, and
+\[
+h'=\frac{(t-1)(t+4)}{3t^2}\ge0,\qquad \mathcal S=\frac{8\,(3t^2+t+1)}{3t}>0 .
+\]
+
+\paragraph{The energies $W_{3b}$ and $\hat W_{3b}$.} Here $h$ is a function of $u=t+1/t>2$. Let $\omega=u-2$, $h_1=\frac{dh}{du}$ and $h_2=\frac{d^2h}{du^2}$. Then $h'=(1-t^{-2})h_1$, $h''=(1-t^{-2})^2h_2+2t^{-3}h_1$, and a computation gives
+\begin{equation}\label{Su}
+\mathcal S=\frac{(t+1)^4}t\,\big[\,h_1+\omega h_2\,(\omega h_1+2)\big] .
+\end{equation}
+So we need $h_1\ge0$ and that the square bracket is nonnegative.
+
+\emph{$W_{3b}$.} Let $y=\sqrt{1+6/u}\in(1,2)$. Then $u=\frac6{y^2-1}$, $\omega=\frac{2(4-y^2)}{y^2-1}$, $h=\frac12u(1+y)+\log(4+u(1+y))$, and
+\[
+h_1=\frac{3(y+1)^2}{4(2y+1)},\qquad h_2=-\frac{(y-1)^2(y+1)^3}{8(2y+1)^2} .
+\]
+The square bracket in \eqref{Su} is
+\[
+\frac{(y-1)(y+1)^2\,(26+34y+22y^2+2y^3-3y^4)}{8\,(2y+1)^3}>0,
+\]
+because $3y^4\le12y^2$ for $y\le2$.
+
+\emph{$\hat W_{3b}$.} Let $y=\sqrt{\frac{u+6}{u+2}}\in(1,\sqrt2\,)$. Then $\sqrt{u^2+8u+12}=(u+2)y$, $u=\frac4{y^2-1}-2$, $\omega=\frac{4(2-y^2)}{y^2-1}$, and
+\[
+h_1=\frac{1+y}2,\qquad h_2=-\frac{(y-1)^2(y+1)^2}{16y} .
+\]
+The square bracket in \eqref{Su} is $\dfrac{(2-y)(y-1)(y+1)^3}{2y}>0$.\hfill$\square$
+
+\section{Arbitrary volumetric part: reduction to homogeneous functions}\label{sec:red}
+
+We begin the proof of the first statement of Theorem~\ref{hom}. By Section~\ref{sec:smooth}, $h$ and $f$ are smooth.
+
+\paragraph{The case $a=0$.} If $f$ is convex, $W$ is polyconvex by Theorem~\ref{main}. Otherwise let $\phi(z)=z^2f''(z)$ and $f_0=\inf_{z>0}\phi(z)<0$. For $g(x,y)=h(x/y)+f(xy)$, \eqref{r1} gives $x^2g_{xx}=t^2h''(t)+\phi(z)\ge0$, where $t>1$ and $z>0$ are independent. So $f_0$ is finite and $t^2h''\ge|f_0|$; and \eqref{r2} gives $h'\ge0$. Write
+\[
+\frac{W}{|f_0|}=\Big[\frac h{|f_0|}-(t-\log t)\Big]+\big(t-\log t+\log z\big)+\Big(\frac f{|f_0|}-\log z\Big).
+\]
+The square bracket has the second derivative $h''/|f_0|-1/t^2\ge0$ and at $t=1$ the first derivative $h'(1)/|f_0|\ge0$; it is convex and nondecreasing, so this term is polyconvex. The second term is $W^+_{\mathrm{magic}}$, which is quasiconvex on $\GL$ by \eqref{magicsh}. The third is a convex function of $z$, since $\phi/|f_0|+1\ge0$. So $W$ is quasiconvex on $\GL$. This argument is due to \cite{VMGN} and \cite{AFGKK}.
+
+\paragraph{The case $a=1$.} By \eqref{shW}, $W\sh$ belongs to the case $a=0$. By Lemma~\ref{shield}, $W$ is quasiconvex on $\GL$; and it is polyconvex if $f$ is convex.
+
+\paragraph{The case $a\ne0,1$.} Let $\Phi=z^ah$, and let $H$ be a matrix of rank one. Along $F+\tau H$ the determinant is affine in $\tau$ with slope $d_H=\cof F\cdot H$, so
+\[
+D^2W(F)[H,H]=D^2\Phi(F)[H,H]+f''(z)\,d_H^2 .
+\]
+Put $F=\sqrt z\hat F$, $H=\sqrt z\hat H$ with $\det\hat F=1$, and $\hat d=\cof\hat F\cdot\hat H$, so $d_H=z\hat d$. Since $\Phi$ has degree $2a$, rank-one convexity of $W$ means
+\[
+D^2\Phi(\hat F)[\hat H,\hat H]+z^{2-a}f''(z)\,\hat d^{\,2}\ge0
+\]
+for all $z>0$, all $\hat F$ with $\det\hat F=1$ and all $\hat H$ of rank one. Let $f_0=\inf_{z>0}z^{2-a}f''(z)$. It is finite, as one sees by fixing $\hat F$ and $\hat H$ with $\hat d\ne0$. The inequality is affine in $z^{2-a}f''(z)$, so it remains true with $f_0$ in its place. This says that
+\begin{equation}\label{W0}
+W_0=z^a\Big[h+\frac{f_0}{a(a-1)}\Big]\ \text{ is rank-one convex, and}\quad W=W_0+k(z),\quad k=f-\frac{f_0z^a}{a(a-1)},
+\end{equation}
+with $k''=f''-f_0z^{a-2}\ge0$. The term $k(\det F)$ is polyconvex. So it remains to treat $W_0$, a homogeneous function of degree $p=2a$. By \eqref{shW} and Lemma~\ref{shield} we may replace $p$ by $2-p$. \emph{Hence the first statement of Theorem~\ref{hom} follows from:}
+
+\begin{proposition}\label{homp}
+Let $p\ge1$ and let $\Phi:\GL\to\R$ be isotropic, positively $p$-homogeneous, rank-one convex, with $\Phi(\diag(1,s))$ smooth in $s\in(0,1]$. Then $\Phi$ is quasiconvex on $\GL$.
+\end{proposition}
+
+The proof takes Sections~\ref{sec:tools}--\ref{sec:C2}. For every $F_0$ and every $R\ge|F_0|$ we construct a quasiconvex function on $\Mm$ which is not larger than $\Phi$ on $\{F\in\GL:|F|\le R\}$ and equals $\Phi$ at $F_0$. We say that it \emph{supports} $\Phi$ at $F_0$. Integration of this function gives \eqref{qc}, even if only $\det\nabla u>0$ a.e.
+
+\section{Homogeneous functions: tools}\label{sec:tools}
+
+\subsection{Notation and three facts}
+Let $\Phi$ be as in Proposition~\ref{homp} and
+\[
+\eta(s)=\Phi(\diag(1,s))\quad(0<s\le1),\qquad\text{so}\quad \Phi=\sigma^p\,\eta(\delta/\sigma)\ \text{ on }\GL .
+\]
+The function $\eta$ is convex. Put $x=|a_+|$, $y=|a_-|$ and $D=\det F$, so $\sigma=x+y$, $\delta=x-y$, $D=x^2-y^2$; $F\in\GL$ means $x>y$. (These $x,y$ are not singular values.) By homogeneity and isotropy it is enough to find supports at $F_0=\diag(1,t)$ with $0<t\le1$. For $t<1$, $F_0$ corresponds to $x_t=\frac{1+t}2$, $y_t=\frac{1-t}2$, and we write
+\[
+H=\eta(t),\qquad m=\eta'(t),\qquad \ell(s)=H+m(s-t)\le\eta(s).
+\]
+As a function of $(x,y)$, $\Phi$ has at this point the derivatives
+\begin{equation}\label{grad}
+\Phi_x=pH+(1-t)m,\qquad \Phi_y=pH-(1+t)m .
+\end{equation}
+
+\begin{lemma}\label{E}
+\begin{enumerate}[label=(\roman*)]
+\item $C:=pH-2tm\ge0$. Consequently $s^{-p/2}\eta(s)$ is nonincreasing, and $\eta(s)\ge s^{p/2}\eta(1)$.
+\item $\eta'(s)\le\frac p2\eta(1)$ for all $s\in(0,1]$. Consequently the affine function
+\[
+\ell_1(s)=\eta(1)+\tfrac p2\eta(1)(s-1)=\tfrac p2\,\eta(1)\Big(s-\frac{p-2}{p}\Big)
+\]
+satisfies $\ell_1\le\eta$ on $(0,1]$, and
+\begin{equation}\label{cmp}
+\ell(s)\ge\ell_1(s)\qquad\text{for } s\le t .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) This is \eqref{r2} at $(1,t)$, where $g_x=pH-tm$ and $g_y=m$. The derivative of $s^{-p/2}\eta$ is $s^{-p/2-1}(s\eta'-\frac p2\eta)\le0$.
+
+(ii) The function $\tau\mapsto\Phi(\diag(1,1+\tau))$ is convex. Its left derivative at $0$ is $\eta'(1)$. For $\tau>0$ it equals $(1+\tau)^p\eta(1/(1+\tau))$, so its right derivative is $p\eta(1)-\eta'(1)$. Hence $\eta'(1)\le\frac p2\eta(1)$, and $\eta'(s)\le\eta'(1)$. For $s\le1$ this gives $\eta(s)\ge\eta(1)+\eta'(1)(s-1)\ge\ell_1(s)$. In \eqref{cmp} we have $\ell(t)=\eta(t)\ge\ell_1(t)$, and the slope $m$ of $\ell$ is not larger than the slope of $\ell_1$.
+\end{proof}
+
+\begin{lemma}\label{first}
+Let $t<1$. Let $q=\alpha+v\rho+cD$ with $\rho=x$ or $\rho=y$, and suppose that $q$ and $\Phi$, as functions of $(x,y)$, have the same value and gradient at $(x_t,y_t)$. Let $(X,Y)$ satisfy $X>Y\ge0$, and let $\Delta\rho$, $\Delta D$ be the differences of $\rho$, $D$ between $(X,Y)$ and $(x_t,y_t)$. If $\Delta\rho=\Delta D=0$, or $\Delta\rho\ne0$ and
+\begin{equation}\label{slope}
+\frac{\Delta D}{\Delta\rho}\in\begin{cases}[-2,2t],&\rho=y,\\ [2t,2],&\rho=x,\end{cases}
+\end{equation}
+then $q(X,Y)\le\Phi(X,Y)$.
+\end{lemma}
+\begin{proof}
+Let $\rho=y$. Consider the line $a_+=x_t+\tau e^{i\omega}$, $a_-=y_t+\tau$. The two increments have the same modulus, so its direction has rank one. On it $D=t+(2x_t\cos\omega-2y_t)\tau$, and the slope takes every value in $[-2,2t]$. Choose $\omega$ such that the slope is $\Delta D/\Delta\rho$, and let $\tau$ run from $0$ to $Y-y_t$. At the end point $|a_-|=Y$ and $D=X^2-Y^2$, so $|a_+|=X$. Since $D$ is affine and positive at both ends, the segment lies in $\GL$. Since $y_t+\tau\ge0$ on it, $\rho=y_t+\tau$, and $q$ is affine along the segment. It has the same value and slope as $\Phi$ at $\tau=0$, and $\Phi$ is convex along the segment. This gives the claim. For $\rho=x$ use $a_+=x_t+\tau$, $a_-=y_t+\tau e^{i\omega}$, where $D=t+(2x_t-2y_t\cos\omega)\tau$ has slopes in $[2t,2]$, and $x_t+\tau\geq 0$ on the segment.
+\end{proof}
+
+\subsection{The candidates and a scaling argument}
+For $e=\pm1$ let $\rho=(\sigma-e\delta)/2$, that is $\rho=y$ for $e=1$ and $\rho=x$ for $e=-1$, and
+\begin{equation}\label{q}
+q_e=\alpha+v\rho+cD,\quad c=\frac{epH+(1-et)m}{1+et},\quad v=\frac{2C}{1+et}\ge0,\quad \alpha=ct-(p-1)H .
+\end{equation}
+Since $v\ge0$, $q_e$ is polyconvex. A direct computation shows that $q_e$ has at the base point the value $H$ and the gradient \eqref{grad}, that
+\begin{equation}\label{onsphere}
+q_e=\ell(\delta)\quad\text{where }\sigma=1,
+\end{equation}
+and that, with $\rho_t=(1-et)/2$,
+\begin{equation}\label{st}
+p\,\alpha+(p-1)\,v\rho_t+(p-2)\,ct=0 .
+\end{equation}
+For a point $(x,y)$ with $x>y$ put
+\begin{equation}\label{psi}
+\chi(l)=l^p\,q_e(x/l,y/l)=\alpha l^p+v\rho\,l^{p-1}+cD\,l^{p-2},\qquad l>0 .
+\end{equation}
+Then $\chi'(l)=0$ if and only if the point $(x/l,y/l)$ satisfies
+\begin{equation}\label{line}
+p\,\alpha+(p-1)\,v\rho+(p-2)\,cD=0 .
+\end{equation}
+In the $(\rho,D)$ plane this is a line; by \eqref{st} it passes through the base point. If $(p-2)c\ne0$, its slope is
+\[
+\nu=-\frac{(p-1)v}{(p-2)c}.
+\]
+
+\begin{lemma}\label{scale}
+Let $(p-2)c\ne0$ and let $\nu$ lie in the interval \eqref{slope} that belongs to $\rho$. If $\chi$ attains its maximum over $(0,\infty)$, then $q_e(x,y)\le\Phi(x,y)$.
+\end{lemma}
+\begin{proof}
+Let the maximum be at $l$. Then $(x/l,y/l)$ satisfies \eqref{line}, and Lemma~\ref{first} gives $q_e(x/l,y/l)\le\Phi(x/l,y/l)$. So $q_e(x,y)=\chi(1)\le\chi(l)\le l^p\Phi(x/l,y/l)=\Phi(x,y)$.
+\end{proof}
+
+\subsection{Supports at $F_0=I$}\label{sec:I}
+Let $t=1$. By Lemma~\ref{E}(i), $\Phi\ge\eta(1)D^{p/2}$.
+\begin{itemize}
+\item If $p\ge2$ and $\eta(1)\ge0$, or $1\le p\le2$ and $\eta(1)<0$, Bernoulli's inequality gives $\Phi\ge\eta(1)\big[1+\frac p2(D-1)\big]$.
+\item If $1\le p<2$ and $\eta(1)\ge0$, then $(p-2)/p=-\gamma$ and $\ell_1\le\eta$ gives $\Phi\ge\frac p2\eta(1)B_p$.
+\item If $p>2$ and $\eta(1)<0$, then $(p-2)/p=\gamma$ and $\ell_1\le\eta$ gives $\Phi\ge\frac p2|\eta(1)|\tilde B_p$.
+\end{itemize}
+Since $B_p(I)=2/p$ for $p<2$ and $\tilde B_p(I)=-2/p$ for $p>2$, equality holds at $I$ in each case. The right sides are quasiconvex on $\Mm$. From now on $0<t<1$.
+
+\section{Homogeneous functions of degree \texorpdfstring{$1\le p<2$}{between 1 and 2}}\label{sec:small}
+Here $\gamma=(2-p)/p\in(0,1]$. By \eqref{cmp}, $\ell(-\gamma)\ge\ell_1(-\gamma)=0$.
+
+\paragraph{Case A: $\ell(\gamma)\ge0$.} Since $\ell(s)=\frac1{2\gamma}[\ell(\gamma)(\gamma+s)+\ell(-\gamma)(\gamma-s)]$, the function
+\[
+\sigma^p\,\ell(\delta/\sigma)=\frac1{2\gamma}\big[\ell(\gamma)B_p+\ell(-\gamma)\tilde B_p\big]
+\]
+is quasiconvex. It supports $\Phi$ at $F_0$.
+
+\paragraph{Case B: $\ell(\gamma)<0$.} We show that $q_1$ supports $\Phi$. First, $m<0$, because otherwise $\ell(\gamma)\ge\ell(-\gamma)\ge0$. Next,
+\begin{equation}\label{id1}
+(p-1)v-2(p-2)c=\frac{2p}{1+t}\,\ell\Big(\frac{2-p}p\Big)<0 .
+\end{equation}
+Since $v\ge0$, it follows that $(p-2)c>0$, so $c<0$, and $-2<\nu\le0$. So \eqref{slope} holds.
+
+We claim $\alpha<0$. By \eqref{q}, $(1+t)\alpha=H(1+t-p)+t(1-t)m$.
+\begin{itemize}
+\item Let $H\ge0$. Then $t<\gamma$, since otherwise $\ell(\gamma)=H+m(\gamma-t)\ge0$. From $\ell(\gamma)<0$ we get $m<-H/(\gamma-t)$, and
+\[
+(1+t)\alpha<\frac H{\gamma-t}\big[(1+t-p)(\gamma-t)-t(1-t)\big]=\frac H{\gamma-t}\,\gamma(1-p)(1+t)\le0 .
+\]
+\item Let $H<0$. By Lemma~\ref{E}(i), $|H|\le2t|m|/p$. If $t\ge p-1$, then $H(1+t-p)\le0$ and $t(1-t)m<0$. If $t<p-1$, then
+\[
+(1+t)\alpha\le t|m|\Big[\frac{2(p-1-t)}p-(1-t)\Big]=t|m|\,\frac{(p-2)(1+t)}p<0 .
+\]
+\end{itemize}
+Now $\alpha<0$, $cD<0$ and $v\rho\ge0$. If $1<p<2$, then in \eqref{psi} $\chi\to-\infty$ as $l\to0$, because of the term $cD\,l^{p-2}$, and as $l\to\infty$, because of $\alpha l^p$. If $p=1$, $\chi=\alpha l+v\rho+cD/l$ has the same limits. So $\chi$ attains its maximum, and Lemma~\ref{scale} gives $q_1\le\Phi$ on $\GL$. This proves Proposition~\ref{homp} for $1\le p<2$.
+
+\section{Homogeneous functions of degree \texorpdfstring{$p\ge2$}{at least 2}}\label{sec:big}
+
+For $p=2$ we have $C=2(H-tm)\ge0$, and $\Phi\ge\sigma^2\ell(\delta/\sigma)=(H-tm)\sigma^2+m\det F$. The right side is polyconvex, and equality holds at $F_0$.
+
+Let $p>2$, so $\gamma=(p-2)/p\in(0,1)$. If $m=0$, then $H\ge0$ by Lemma~\ref{E}(i), and Case A applies. So the following cases are complete.
+
+\paragraph{Case A: $m\ge0$ and $\ell(-\gamma)\ge0$, or $m\le0$ and $\ell(\gamma)\ge0$.} Then $\sigma^p\ell(\delta/\sigma)$ is $mB_p+\ell(-\gamma)\sigma^p$ or $|m|\tilde B_p+\ell(\gamma)\sigma^p$. It is quasiconvex and supports $\Phi$ at $F_0$.
+
+\paragraph{Case B: $m>0$ and $\ell(-\gamma)<0$.} By Lemma~\ref{E}, $H\ge2tm/p>0$ and $\eta(1)\ge2m/p>0$; so $\eta>0$ and $\Phi>0$. We show that $q_1$ supports $\Phi$. Here $c=(pH+(1-t)m)/(1+t)>0$. The identity in \eqref{id1} gives $(p-1)v-2(p-2)c=\frac{2p}{1+t}\ell(-\gamma)<0$, so $-2<\nu\le0$. From $tm\le pH/2$,
+\[
+(1+t)\alpha=H(1+t-p)+t(1-t)m\le\tfrac12H(1+t)(2-p)<0 .
+\]
+So $\chi(l)\to0$ as $l\to0$ and $\chi(l)\to-\infty$ as $l\to\infty$. If $\chi(1)\le0$, then $q_1(x,y)\le0\le\Phi$. If $\chi(1)>0$, then $\chi$ attains its maximum, and Lemma~\ref{scale} applies.
+
+\paragraph{Case C: $m<0$ and $\ell(\gamma)<0$.} By \eqref{cmp}, $t<\gamma$; otherwise $\ell(\gamma)\ge\ell_1(\gamma)=0$.
+
+\begin{lemma}\label{L4}
+In Case C let $H\ge0$. Then $c<0$ and $\alpha<0$ for $q_{-1}$, and with $b=(p-1)v$, $k=(p-2)|c|$ we have $2kt\le b\le2k$. Moreover $q_{-1}\le\Phi$ at all points of $\GL$ where $\Phi\ge0$.
+\end{lemma}
+\begin{proof}
+From \eqref{q}, $c=(-pH+(1+t)m)/(1-t)<0$ and $\alpha=ct-(p-1)H<0$. Furthermore
+\begin{align*}
+b-2k&=\frac{2p}{1-t}\,\ell(\gamma)<0,\\
+\tfrac{1-t}2\,(b-2tk)&=pH\big[(p-1)-t(p-2)\big]+t|m|\big[p-(p-2)t\big]\ge0 .
+\end{align*}
+So $\nu=b/k\in[2t,2)$, which is \eqref{slope} for $\rho=x$. Again $\chi(l)\to0$ as $l\to0$ and $\chi(l)\to-\infty$ as $l\to\infty$. Let $\Phi(x,y)\ge0$. If $\chi(1)\le0$, then $q_{-1}(x,y)\le0\le\Phi(x,y)$; if $\chi(1)>0$, use Lemma~\ref{scale}.
+\end{proof}
+
+\emph{Case C1: $\eta(1)\ge0$.} Then $\eta\ge0$ by Lemma~\ref{E}(i), so $\Phi\ge0$, and $q_{-1}$ supports $\Phi$ by Lemma~\ref{L4}.
+
+\emph{Case C2: $\eta(1)<0$.} Here $\Phi$ changes sign and is not bounded from below by a polyconvex function. This case is treated next.
+
+\section{The sign-changing case C2}\label{sec:C2}
+Let $p>2$, $\eta(1)<0$, $m<0$, $\ell(\gamma)<0$. By Lemma~\ref{E}(ii), $\eta'<0$ on $(0,1]$, and $\eta\ge\ell_1$ gives
+\begin{equation}\label{pos}
+\eta(s)>0\quad(0<s<\gamma),\qquad\eta(\gamma)\ge0 .
+\end{equation}
+Since $t<\gamma$, $H>0$.
+
+\subsection{Inside the unit ball}
+\begin{lemma}\label{L5}
+$q_{-1}\le\Phi$ at all $F\in\GL$ with $\sigma\le1$.
+\end{lemma}
+\begin{proof}
+If $\Phi\ge0$, use Lemma~\ref{L4}. Let $\Phi<0$ and $s=\delta/\sigma$. By \eqref{pos}, $s\ge\gamma>t$. By \eqref{onsphere} and homogeneity, $\chi(\sigma)=\sigma^p\ell(s)\le\Phi$. Since $q_{-1}(x,y)=\chi(1)$, it is enough that $\chi'\le0$ on $[\sigma,1]$. With $l=\sigma\lambda$, $\lambda\ge1$, $x=\sigma(1+s)/2$ and $D=\sigma^2s$, we have $\chi'(l)=l^{p-3}\sigma^2Q$, where
+\[
+Q=-\mathsf A\lambda^2+\tfrac{1+s}2\,b\lambda-ks,\qquad \mathsf A=-p\alpha=\tfrac{1+t}2\,b-kt>0 ;
+\]
+the last formula for $\mathsf A$ is \eqref{st}. $Q$ is affine in $s\in[t,1]$. For $s=1$, $Q=-\mathsf A\lambda^2+b\lambda-k$ has the discriminant $b^2-4k\mathsf A=(b-2k)(b-2kt)\le0$, so $Q\le0$. For $s=t$, $Q=-(\lambda-1)(\mathsf A\lambda-kt)$, and $\mathsf A\ge kt$, because
+\[
+(1-t)(\mathsf A-kt)=pH\big[(p-1)(1+t)-2t(p-2)\big]+2t(1+t)|m|\ge0 ;
+\]
+the bracket is affine in $t$ with the values $p-1$ and $2$ at $t=0$ and $t=1$. So $Q\le0$ here too.
+\end{proof}
+
+\subsection{Moving the base point}
+For $T\in[t,\gamma]$ let $g(T)=\eta(T)+\eta'(T)(\gamma-T)$, the value at $\gamma$ of the tangent of $\eta$ at $T$. Then $g(t)=\ell(\gamma)<0$, $g'=\eta''(T)(\gamma-T)\ge0$ and $g(\gamma)=\eta(\gamma)\ge0$. Let $T_1\in(t,\gamma]$ be the first zero of $g$. For $T\in[t,T_1)$ the base point $\diag(1,T)$ is in Case C2; let $\alpha(T)$, $v(T)$, $c(T)$ be the coefficients \eqref{q} with $e=-1$ and $t$ replaced by $T$. Define $S$ on $[t,T_1)$ by
+\begin{equation}\label{S}
+S(t)=1,\qquad \frac{S'}S=\frac{(1-T)\,\eta''(T)}{p\,|g(T)|}.
+\end{equation}
+
+\emph{$S'>0$.} Suppose $\eta''(T)=0$ for some $T\in[t,T_1)$. In \eqref{r4} at the singular values $(1,T)$ the coefficient of $\xi^{-2}$ is then zero, and $\xi\to0$ gives
+\[
+0\le(p-1)\eta'+\frac{p\eta-T\eta'-\eta'}{1-T}=\frac{p\,g(T)}{1-T}<0,
+\]
+a contradiction. So $\eta''>0$ on $[t,T_1)$.
+
+\emph{$S\to\infty$ as $T\to T_1$.} Indeed $\dfrac{S'}S=\dfrac{1-T}{p(\gamma-T)}\cdot\dfrac{g'}{|g|}\ge\dfrac1{p\gamma}\cdot\dfrac{g'}{|g|}$, and $\int g'/|g|=\infty$.
+
+Now put
+\[
+M=S^{p-1}\eta'(T),\qquad \kappa(T)=-S^{p-2}c(T)>0,\qquad N_T(r)=-M+\kappa\,(r-S).
+\]
+
+\begin{lemma}\label{env}
+On $[t,T_1)$ we have $M'=-\kappa S'$ and $\kappa'\ge0$. Consequently $\partial_TN_T(r)=\kappa'(T)\,(r-S(T))$.
+\end{lemma}
+\begin{proof}
+By \eqref{q}, $c-(p-1)\eta'=p|g|/(1-T)$. So \eqref{S} says $S\eta''=S'(c-(p-1)\eta')$, which is $M'=-\kappa S'$. The formula for $\partial_TN_T$ follows.
+
+Let $q_T(F)=S^p\,q^{(T)}_{-1}(F/S)=S^p\alpha+\hat v x+\hat cD$, with $\hat v=S^{p-1}v$ and $\hat c=S^{p-2}c=-\kappa$. It touches $\Phi$ at the point $P_T$ with $x=S(1+T)/2$, $D=S^2T$. We have $v=\frac2{1-T}(p\eta-2T\eta')$. A computation with $S\eta''=S'(c-(p-1)\eta')$ gives
+\[
+\hat v'=2S\kappa' .
+\]
+Let $T_a<T_b$ be in $[t,T_1)$. By \eqref{pos}, $\Phi>0$ at $P_{T_a}$ and $P_{T_b}$. Lemma~\ref{L4}, applied at the base points $T_a$, $T_b$ and scaled, gives $q_{T_a}(P_{T_b})\le q_{T_b}(P_{T_b})$ and $q_{T_b}(P_{T_a})\le q_{T_a}(P_{T_a})$. We add these inequalities:
+\[
+(\hat v_b-\hat v_a)(x_b-x_a)+(\hat c_b-\hat c_a)(D_b-D_a)\ge0 .
+\]
+Division by $(T_b-T_a)^2$ and $T_b\to T_a$ give
+\[
+0\le\hat v'x'+\hat c'D'=\kappa'\big[S\,(S(1+T))'-(S^2T)'\big]=\kappa'\,SS'(1-T),
+\]
+and $S'>0$.
+\end{proof}
+
+\subsection{The support}
+Let $R>1$, and let $T_R\in(t,T_1)$ be given by $S(T_R)=R$. Put
+\[
+N(r)=\max_{T\in[t,T_R]}N_T(r)\quad(r\ge0),\qquad G=\alpha(t)+\Psi^{-1}_N .
+\]
+$N$ is convex. By Lemma~\ref{env}, for $r\in[1,R]$ the maximum is attained at the $T$ with $S(T)=r$, so $N(S(T))=-M(T)$. The affine function $N_T$ supports $N$ at $r=S(T)$, and its slope $\kappa(T)$ is continuous in $T$; so $N$ is differentiable on $[1,R)$ from the right and on $(1,R]$ from the left, with $N'(S(T))=\kappa(T)$. For $r\le1$ the maximum is attained at $T=t$. In particular $N(0)=N_t(0)=-m+c(t)=-v(t)/2\le0$. By Lemma~\ref{radial}, $G$ is quasiconvex on $\Mm$.
+
+We claim that $G\le\Phi$ on $\{F\in\GL:\sigma\le R\}$, with equality at $F_0$. By \eqref{Psi},
+\[
+G=I(\sigma)-N(\sigma)\delta,\qquad I(r)=\alpha(t)+rN(r)-2\int_0^rN .
+\]
+
+\emph{$\sigma\le1$.} Here $N=N_t=-\frac12v(t)-c(t)\,r$ on $[0,\sigma]$. The formula for affine $N$ in the proof of Lemma~\ref{radial} gives $G=\alpha(t)+v(t)x+c(t)D=q_{-1}$. So $G\le\Phi$ by Lemma~\ref{L5}, and $G(F_0)=H=\Phi(F_0)$.
+
+\emph{$1\le\sigma\le R$.} Let $\sigma=S(T)$ and $j(T)=\eta(T)-T\eta'(T)$. We claim $I(S(T))=S^pj(T)$. For $T=t$, \eqref{onsphere} gives $I(1)-N(1)\delta=\ell(\delta)$, so $I(1)=\ell(0)=j(t)$. For the derivatives with respect to $T$, we have $I'(r)=rN'(r)-N(r)$, so
+\begin{align*}
+\frac{d}{dT}I(S(T))&=(S\kappa+M)S'=S^{p-1}S'\,(\eta'-c),\\
+(S^pj)'&=S^{p-1}S'\,\big[pj-T(c-(p-1)\eta')\big],
+\end{align*}
+where we used $j'=-T\eta''$ and $S\eta''=S'(c-(p-1)\eta')$. The two are equal, because $-(1-T)c=p\eta-(1+T)\eta'$ is the definition of $c$. Hence, with $s=\delta/\sigma$,
+\[
+G=S^pj(T)+S^{p-1}\eta'(T)\,\delta=\sigma^p\big[\eta(T)+\eta'(T)(s-T)\big]\le\sigma^p\eta(s)=\Phi .
+\]
+
+So $G$ supports $\Phi$ at $F_0$ in the sense stated after Proposition~\ref{homp}. This completes the proof of Proposition~\ref{homp} and of the first statement of Theorem~\ref{hom}.\hfill$\square$
+
+\section{Maps with positive Jacobian}\label{sec:pos}
+We prove the statements of Theorem~\ref{hom} on positive Jacobians. First let $a\ge\frac12$. For smooth $h$, $f$ and $a\ne1$ it is contained in the proof above, since for $p=2a\ge1$ the Shield transformation was not used. The passage to continuous $h$ and $f$ needs a bound for the supports, because $W$ may be unbounded near $\det F=0$.
+
+\begin{lemma}\label{lim}
+Let $W_n$ and $W$ be continuous functions on $\GL$ with $W_n\to W$ pointwise. Suppose that for every $F_0\in\GL$ and every $R>|F_0|$ there are a constant $C$ and quasiconvex functions $G_n$ on $\Mm$ with
+\[
+G_n\le W_n\ \text{ and }\ |G_n|\le C\ \text{ on } \{F\in\GL:|F|\le R\},\qquad G_n(F_0)=W_n(F_0).
+\]
+Then $W$ is quasiconvex for all positive Jacobians.
+\end{lemma}
+\begin{proof}
+From $W_n\ge-C$ we get $W\ge-C$ on $\{F\in\GL:|F|\le R\}$. Let $u$ be Lipschitz with $u=F_0x$ on $\partial\Omega$ and $\det\nabla u>0$ a.e., and let $R>\sup|\nabla u|$ and $R>|F_0|$. Then $|\Omega|\,W_n(F_0)\le\int_\Omega G_n(\nabla u)\dx$. Since $G_n(\nabla u)\le C$, Fatou's lemma for $C-G_n(\nabla u)$ gives
+\[
+|\Omega|\,W(F_0)\le\limsup_n\int_\Omega G_n(\nabla u)\dx\le\int_\Omega\limsup_n G_n(\nabla u)\dx\le\int_\Omega W(\nabla u)\dx .\qedhere
+\]
+\end{proof}
+
+\subsection{Bounds for the smoothed functions}
+Let $W$ be as in Theorem~\ref{hom} with any real $a$, and let $W_n=z^ah_n+f_n$ be the smooth functions $W_{\eps_n}$ of Section~\ref{sec:smooth}, $\eps_n\to0$. Then $h_n\to h$ and $f_n\to f$ locally uniformly on $[1,\infty)$ and $(0,\infty)$.
+
+Let $f_{0,n}=\inf_{z>0}z^{2-a}f_n''(z)$. We claim that $f_{0,n}$ is bounded. It is not larger than any weighted mean of $z^{2-a}f_n''$, and the mean with a smooth weight of compact support is bounded after two integrations by parts. For the other bound, $g_{xx}\ge0$ in \eqref{r1} reads
+\[
+z^a\big[t^2h_n''+2at\,h_n'+a(a-1)h_n\big]+z^2f_n''\ge0\qquad(t>1,\ z>0),
+\]
+so $-f_{0,n}\le t^2h_n''+2ath_n'+a(a-1)h_n$ for every $t>1$. Again we take a mean over $t$ with a smooth weight of compact support in $(1,\infty)$ and integrate by parts.
+
+\subsection{The case \texorpdfstring{$a\ge\frac12$, $a\ne1$}{a at least 1/2, a not 1}}
+By \eqref{W0}, $W_n=\Phi_n+k_n(z)$ with
+\[
+\Phi_n=z^a\Big[h_n+\frac{f_{0,n}}{a(a-1)}\Big],\qquad k_n=f_n-\frac{f_{0,n}z^a}{a(a-1)}\ \text{ convex},
+\]
+and $\Phi_n$ is rank-one convex and homogeneous of degree $p=2a\ge1$. We pass to a subsequence for which $f_{0,n}$ converges. Then $k_n$ converges locally uniformly on $(0,\infty)$, and so does $\eta_n(s)=\Phi_n(\diag(1,s))$ on $(0,1]$. Replacing $W(F)$ by $W(\lambda QFQ')$ with $\lambda>0$ and rotations $Q,Q'$ preserves the form \eqref{W}, rank-one convexity and the averaging; so we may assume that $F_0=\diag(1,t)$ with $0<t\le1$. Let $R>1$, let $G^0_n$ be the support of $\Phi_n$ at $F_0$ constructed in Sections~\ref{sec:tools}--\ref{sec:C2}, and put
+\[
+G_n(F)=G_n^0(F)+k_n(z_0)+k_n'(z_0)(\det F-z_0),\qquad z_0=\det F_0 .
+\]
+This function is quasiconvex on $\Mm$, not larger than $W_n$ on $\{F\in\GL:|F|\le R\}$, and equal to $W_n$ at $F_0$. By Lemma~\ref{lim} it remains to bound $G_n$ on this set, uniformly in $n$. Since $k_n$ is convex, $k_n'(z_0)$ is bounded. For $t=1$ the function $G_n^0$ depends only on $p$ and, linearly, on $\eta_n(1)$. Let $t<1$. Since $\eta_n$ is convex, $H_n=\eta_n(t)$ and $m_n=\eta_n'(t)$ are bounded. In all cases except C2, $G^0_n$ is a linear combination of fixed functions that are bounded on $\{\sigma\le R\}$, with coefficients that are linear in $H_n$ and $m_n$; so it is bounded. In Case C2 this holds for $\sigma\le1$, where $G_n^0=q_{-1}$. For $1\le\sigma\le R$ we have, by the last formula of Section~\ref{sec:C2},
+\[
+G_n^0=\sigma^p\big[\eta_n(T)+\eta_n'(T)(s-T)\big],\qquad t\le T\le\gamma,\quad 0<s\le1 .
+\]
+There $0\le\eta_n(T)\le H_n$ and $|\eta_n'(T)|\le|m_n|$, because $\eta_n$ is convex and decreasing and because of \eqref{pos}. So $|G_n^0|\le R^p(H_n+|m_n|)$.
+
+\subsection{The case \texorpdfstring{$a=1$}{a=1}}
+If $f$ is convex, $W$ is polyconvex and Lemma~\ref{poly}(e) applies. In general let $\Psi=\Psi^{-1}_N$ with $N=2r\log r$, so $\Psi\sh=W^+_{\mathrm{magic}}$ on $\GL$ by \eqref{magicsh}. We claim that there are numbers $c_n\ge0$, bounded in $n$, such that $P_n=W_n-c_n\Psi$ is polyconvex. If $f_n$ is convex, take $c_n=0$. Otherwise apply the decomposition for the case $a=0$ in Section~\ref{sec:red} to $W_n\sh=h_n+f_n\sh$. It says that $W_n\sh-c_nW^+_{\mathrm{magic}}$ is polyconvex, where $-c_n=\inf_{z>0}z^2(f_n\sh)''(z)$, and $c_n$ is bounded by the argument above with $a=0$. Lemma~\ref{shield} gives the claim. Let $c_n\to c$ along a subsequence. By Lemma~\ref{poly}(c), $W-c\Psi$ is polyconvex. Now $W=(W-c\Psi)+c\Psi$, where the first term satisfies \eqref{qc} for all Lipschitz maps with $\det\nabla u>0$ a.e.\ by Lemma~\ref{poly}(e), and $\Psi$ is quasiconvex on $\Mm$ and continuous. Both terms are bounded from below on bounded subsets of $\GL$.
+
+\subsection{The case \texorpdfstring{$0<a<\frac12$}{0<a<1/2}}
+Here we use the inverse map, although it need not be Lipschitz. The function $W\sh$ is rank-one convex and has the form \eqref{W} with the exponent $1-a\in(\frac12,1)$. Let $p=2(1-a)\in(1,2)$. We decompose the smoothed functions of $W\sh$ as in the case $a\ge\frac12$, $a\ne1$, and pass to the limit along a subsequence. This gives $W\sh=\Phi+k(\det F)$, where $k$ is convex and $\Phi$ is continuous, isotropic, rank-one convex and $p$-homogeneous. Hence $W=\Phi\sh+k\sh(\det F)$, and $k\sh$ is convex. Let $\eta(s)=\Phi(\diag(1,s))$. Lemma~\ref{E}(i) passes to the limit, so $\Phi\ge\eta(1)(\det F)^{p/2}$ and $\Phi\sh\ge\eta(1)(\det F)^{a}$. Since $a>0$, $\Phi\sh$ is bounded from below on bounded subsets of $\GL$, and so is $k\sh(\det F)$, by an affine function of $\det F$. By Lemma~\ref{poly}(e) it is enough to prove \eqref{qc} for $\Phi\sh$.
+
+Let $u$ be Lipschitz with $u=F_0x$ on $\partial\Omega$ and $J=\det\nabla u>0$ a.e. We may assume that $\int_\Omega\Phi\sh(\nabla u)\dx<\infty$. For the smooth approximations $\Phi_n$ of $\Phi$ consider the supports at $F_0^{-1}$ from Sections~\ref{sec:I} and~\ref{sec:small}. For $1<p<2$ they lie below $\Phi_n$ on all of $\GL$. Their coefficients are bounded in $n$, as we have seen. After passing to a subsequence of one type, they converge to a function $G$ with $G\le\Phi$ on $\GL$ and $G(F_0^{-1})=\Phi(F_0^{-1})$, and there are two possibilities.
+
+\emph{$G$ is polyconvex} (a function $q_1$, or an affine function of $\det F$, which includes $G=0$). Then $G\sh$ is polyconvex, $G\sh\le\Phi\sh$, with equality at $F_0$, and Lemma~\ref{poly}(e) for $G\sh$ gives \eqref{qc} for $\Phi\sh$.
+
+\emph{$G$ is, up to rotations, $c_1B_p+c_2\tilde B_p$ with $c_1,c_2\ge0$, not both zero.} Then $\eta(s)\ge c_1(\gamma+s)+c_2(\gamma-s)$, so there are $\eps,c>0$ with $\eta\ge c$ on $(0,\eps)$. Let $s=\lambda_2/\lambda_1$ for $\nabla u$; it is the same for $(\nabla u)^{-1}$. Then $\Phi\sh(\nabla u)=J\,|(\nabla u)^{-1}|^p\,\eta(s)$. Where $s\ge\eps$ we have
+\[
+J\,|(\nabla u)^{-1}|^p=\lambda_1\lambda_2^{1-p}=\lambda_1^{2-p}s^{1-p}\le(\sup|\nabla u|)^{2-p}\,\eps^{1-p},
+\]
+and where $s<\eps$ it is at most $\Phi\sh(\nabla u)/c$. Since $\Phi\sh(\nabla u)$ is bounded from below and has a finite integral, $\int_\Omega J\,|(\nabla u)^{-1}|^p\dx<\infty$. By Lemma~\ref{inv}, the inverse $w$ satisfies $\nabla w\in L^p(F_0\Omega)$, and $w-F_0^{-1}y$ is a function in $W^{1,p}(\R^2)$ that vanishes a.e.\ outside $F_0\Omega$. Let $B$ be a ball that contains $F_0\overline\Omega$ in its interior. Mollification gives Lipschitz maps $w_j$ with $w_j=F_0^{-1}y$ near $\partial B$ and $\nabla w_j\to\nabla w$ in $L^p(B)$. Since $G$ is continuous and $|G(X)|\le C|X|^p$, we have $G(\nabla w_j)\to G(\nabla w)$ in $L^1(B)$. Since $G$ is quasiconvex on $\Mm$, the inequality \eqref{qc} for $G$ and $w_j$ passes to the limit. We subtract the integral over $B\setminus F_0\Omega$. Since $\Phi(\nabla w)\ge G(\nabla w)\ge-C|\nabla w|^p$, the negative part of $\Phi(\nabla w)$ is integrable, and \eqref{cov} can be applied to the positive and to the negative part:
+\[
+\int_\Omega\Phi\sh(\nabla u)\dx=\int_{F_0\Omega}\Phi(\nabla w)\,dy\ge\int_{F_0\Omega}G(\nabla w)\,dy\ge|F_0\Omega|\,G(F_0^{-1})=|\Omega|\,\Phi\sh(F_0).
+\]
+
+\subsection{The case \texorpdfstring{$a\le0$}{a<=0}}\label{sec:neg}
+For $a<0$ let $p=2-2a>2$ and $W=(\tilde B_p)\sh$. It is rank-one convex, has the form \eqref{W} with $f=0$, and $W(\lambda I)=-\frac2p\lambda^{2-p}\to-\infty$ as $\lambda\to0$. For $a=0$ take $W=W^+_{\mathrm{magic}}$, with $W(\lambda I)=1+2\log\lambda$. This proves the last statement of Theorem~\ref{hom}.\hfill$\square$
+
+\begin{remark}\label{small}
+For these functions the integral in \eqref{qc} can be undefined, not only infinite. Let $\Omega$ be the unit disc, $a<0$, $p=2-2a$, $\gamma=(p-2)/p$, and let $u=R(r)\,x/r$ with $r=|x|$ and
+\[
+R(r)=r^{1/\gamma}\exp\big(\eps\sin\log r\big),\qquad 0<\eps<\tfrac1\gamma-1 .
+\]
+Then $u=x$ on $\partial\Omega$, $u$ is Lipschitz, $\det\nabla u>0$ for $x\ne0$, and for $W=(\tilde B_p)\sh$
+\[
+W(\nabla u)\,r=\gamma\,\eps\,\frac{\cos\log r}r\,\exp\big((2-p)\,\eps\sin\log r\big).
+\]
+The integrals of the positive and of the negative part over $(0,1)$ are both infinite. For $a=0$ the map with $R(r)=\exp\big(1-r^{-2}(1+\frac14\sin\log r)\big)$ has the same property for $W^+_{\mathrm{magic}}$. The functions $(\tilde B_p)\sh$ also have the form $\varphi(\lambda_2)+\psi(\lambda_2)\lambda_1$; so in the second statement of Theorem~\ref{aff} positive Jacobians cannot be admitted in general.
+\end{remark}
+
+\section{Which of these functions are polyconvex}\label{sec:class}
+
+We prove the remaining statements of Theorem~\ref{hom}. The cases $a=0$ and $a=1$ with $f$ convex were treated in Theorem~\ref{main} and Section~\ref{sec:red}.
+
+\paragraph{$a=\frac12$.} By Section~\ref{sec:smooth} and \eqref{W0} it is enough to show that a function $\Phi$ as in Proposition~\ref{homp} with $p=1$ is polyconvex. All supports found for $p=1$ are polyconvex: $\frac12[\ell(1)B_1+\ell(-1)\tilde B_1]=\ell(1)|a_+|+\ell(-1)|a_-|$ with nonnegative coefficients in Case A of Section~\ref{sec:small}, $q_1$ in Case B, and in Section~\ref{sec:I} an affine function of $\det F$ or $\eta(1)|a_+|$ with $\eta(1)\ge0$. They lie below $\Phi$ on all of $\GL$. So $\Phi$ is the supremum of a family of polyconvex functions, and Lemma~\ref{poly}(b) applies.
+
+\paragraph{Other $a$.} Let $p=2a\notin\{0,1,2\}$. By \eqref{shW} and Lemma~\ref{shield} we may replace $p$ by $2-p$; so it is enough to give examples for $1<p<2$ and for $p>2$.
+
+\emph{$1<p<2$.} The function $B_p$ is quasiconvex on $\Mm$, hence rank-one convex. Suppose that it is polyconvex on $\GL$. Then at $F_0=\diag(1,t)$, $0<t<1$, it has a support
+\[
+\ell_*(F)=\alpha+b_1\cdot a_++b_2\cdot a_-+c\det F\le B_p(F),\qquad \ell_*(F_0)=B_p(F_0).
+\]
+Apply this to $\lambda F_0$ with $\lambda\to\infty$. Since $B_p(\lambda F_0)=O(\lambda^p)$ and $p<2$, we get $c\le0$. Consider real $a_+=x$, $a_-=y$, and denote the first component of $b_2$ by $b$. The value of $B_p$ does not change if $y_t$ is replaced by $-y_t$; so $-by_t\le by_t$, that is $b\ge0$. Equality of the derivatives in $y$ at $F_0$ gives $b-2cy_t=\partial_yB_p$, which is therefore nonnegative. But by \eqref{grad} with $H=\gamma+t$ and $m=1$, $\partial_yB_p=p(\gamma+t)-(1+t)=-(p-1)(1-t)<0$, a contradiction.
+
+\emph{$p>2$.} On $F=\lambda I$ we have $\tilde B_p=-\frac2p\lambda^p$. A polyconvex function has a supporting affine function of $(F,\det F)$, which is not less than $-K(1+\lambda^2)$ on $\lambda I$. So $\tilde B_p$ is not polyconvex. \hfill$\square$
+
+\begin{remark}
+For $p>2$ it is known that the Burkholder function on the whole space $\Mm$ is polyconvex nowhere \cite[Proposition~4.6]{GK}; for homogeneous functions on all of $\Mm$ the polyconvex ones are determined in \cite{BM}. For $a=0$ and non-convex $f$, $W$ need not be polyconvex: $W^+_{\mathrm{magic}}$ is an example \cite[Lemma~4.3]{VMGN}. But convexity of $f$ is not necessary. Let $h(t)=(t+1/t)^2$, and let $f(z)=\sqrt z$ for $z\le1$ and $f(z)=\frac12(1+z)$ for $z\ge1$; this $f$ is strictly concave on $(0,1)$. Then $W$ is polyconvex. To see this, let $L(X,d)=\|X\|^4/d^2$ with the Frobenius norm, so $h(\lambda_1/\lambda_2)=L(F,\det F)$. Let $(X_0,d_0)$ belong to $F_0\in\GL$, $L_0=L(X_0,d_0)\ge4$, $r=d/d_0$ and $\nu=\|X\|/\|X_0\|$. The difference between $L$ and its tangent at $(X_0,d_0)$ is at least
+\[
+L_0\Big(\frac{\nu^4}{r^2}-4\nu+1+2r\Big)\ge L_0\big(1+2r-3r^{2/3}\big)\ge L_0(\sqrt r-1)^2 ,
+\]
+where we minimised over $\nu$ and used $r+2\sqrt r\ge3r^{2/3}$. The difference between the tangent of $f$ at $d_0$ and $f$ is at most $\frac12(\sqrt r-1)^2$. So the sum of the two tangents is a support of $W$.
+\end{remark}
+
+\section{Energies that are affine in one stretch: proof of Theorem \ref{aff}}\label{sec:aff}
+
+As in \eqref{shW}, the statement on $\varphi(\lambda_2)+\psi(\lambda_2)\lambda_1$ follows from the first one: for $W=\varphi(\lambda_2)+\psi(\lambda_2)\lambda_1$,
+\[
+W\sh=\lambda_1\lambda_2\Big[\varphi\Big(\frac1{\lambda_1}\Big)+\psi\Big(\frac1{\lambda_1}\Big)\frac1{\lambda_2}\Big]=\lambda_1\psi\Big(\frac1{\lambda_1}\Big)+\lambda_1\varphi\Big(\frac1{\lambda_1}\Big)\lambda_2,
+\]
+which has the first form; use Lemma~\ref{shield} twice. So let $W=\varphi(\lambda_1)+\psi(\lambda_1)\lambda_2$. Averaging $W(bF)$ over $b$ with the kernel $\rho_\eps$ preserves this form and rank-one convexity, and it makes $\varphi$ and $\psi$ smooth. We construct the supports for smooth $\varphi$, $\psi$ and pass to the limit in Section~\ref{sec:afflim}.
+
+\subsection{The rank-one conditions}
+Put
+\begin{equation}\label{UV}
+U=\varphi'-\psi+x\psi',\qquad V=\varphi'+\psi-x\psi'\qquad(x>0).
+\end{equation}
+\begin{lemma}\label{UVl}
+If $W$ is rank-one convex, then $U\ge0$, $V\ge0$, $U'\ge0$ and $(U+V)'\ge0$.
+\end{lemma}
+\begin{proof}
+Let $g(x,y)=\varphi(x)+\psi(x)y$; then $g_{yy}=0$. By \eqref{r1}, $\varphi''+y\psi''\ge0$ for $0<y<x$. The limits $y\to0$ and $y\to x$ give $\varphi''\ge0$ and $\varphi''+x\psi''\ge0$; these are $(U+V)'=2\varphi''\ge0$ and $U'\ge0$. In \eqref{r3} and \eqref{r4} let $\xi\to0$. Multiplied by $(x+y)/2$ and $(x-y)/2$, they become
+\begin{align*}
+-(x+y)\psi'+\varphi'+\psi'y+\psi&=V\ge0,\\
+(x-y)\psi'+\varphi'+\psi'y-\psi&=U\ge0. \qedhere
+\end{align*}
+\end{proof}
+The function $V$ need not be monotone. From \eqref{UV},
+\begin{equation}\label{rec}
+\varphi'=\frac{U+V}2,\qquad\Big(\frac\psi x\Big)'=\frac{U-V}{2x^2}.
+\end{equation}
+
+\subsection{A class of quasiconvex functions}
+\begin{lemma}\label{L6}
+Let $\hat U,\hat V:(0,\infty)\to[0,\infty)$ be continuous, nondecreasing, and constant near $0$, and let $\hat\varphi,\hat\psi$ satisfy \eqref{rec} with $\hat U,\hat V$. Then $G=\hat\varphi(\sigma)+\hat\psi(\sigma)\delta$ is quasiconvex on $\Mm$ (extended by its limit to $F=0$).
+\end{lemma}
+\begin{proof}
+Choose $N_1$, $N_2$ with $(N_1/x)'=\hat U/(2x^2)$ and $(N_2/x)'=\hat V/(2x^2)$. Then $(N_1-N_2)/x$ and $\hat\psi/x$ have the same derivative, and we choose the constants of integration such that $N_1-N_2=\hat\psi$. We have $xN_1'-N_1=\hat U/2$, and for $x_1<x_2$, since $\hat U$ is nondecreasing,
+\begin{align*}
+N_1'(x_2)-N_1'(x_1)&=\int_{x_1}^{x_2}\frac{\hat U}{2r^2}\,dr+\frac{\hat U(x_2)}{2x_2}-\frac{\hat U(x_1)}{2x_1}\\
+&\ge\frac{\hat U(x_1)}2\Big(\frac1{x_1}-\frac1{x_2}\Big)+\frac{\hat U(x_2)}{2x_2}-\frac{\hat U(x_1)}{2x_1}=\frac{\hat U(x_2)-\hat U(x_1)}{2x_2}\ge0 .
+\end{align*}
+So $N_1$ is convex. Near $0$, $\hat U$ is a constant $U_*\ge0$ and $N_1=-U_*/2+nx$, so $N_1$ extends continuously to $0$ with $N_1(0)\le0$. The same holds for $N_2$. By Lemma~\ref{radial} the function
+\[
+\Psi^1_{N_1}+\Psi^{-1}_{N_2}=\Big[\sigma(N_1+N_2)-2\int_0^\sigma(N_1+N_2)\Big]+(N_1-N_2)\,\delta
+\]
+is quasiconvex. The derivative of the square bracket is $\sum_i(\sigma N_i'-N_i)=(\hat U+\hat V)/2=\hat\varphi'$. So this function differs from $G$ by a constant.
+\end{proof}
+
+\subsection{The support}
+Let $F_0\in\GL$ and $x_0=\lambda_1(F_0)$. Define
+\begin{align*}
+&\hat U=U(x_0),\quad\hat V=V(x_0)&&\text{on }(0,x_0],\\
+&\hat V(x)=\max_{[x_0,x]}V,\quad\hat U=U+V-\hat V&&\text{on }[x_0,\infty),
+\end{align*}
+and let $\hat\varphi,\hat\psi$ be given by \eqref{rec} with $\hat\varphi(x_0)=\varphi(x_0)$ and $\hat\psi(x_0)=\psi(x_0)$.
+
+\emph{Lemma~\ref{L6} applies.} All conditions are clear except that $\hat U$ is nondecreasing on $[x_0,\infty)$; it is then also nonnegative. Where $\hat V=V$ we have $\hat U=U$. On an interval where $\hat V>V$, $\hat V$ is constant and $\hat U=U+V-\text{const}$ is nondecreasing. Let $x_0\le r_1<r_2$. If $\hat V>V$ on $[r_1,r_2]$, we are done. Otherwise let $r_1^*\le r_2^*$ be the first and the last point of $[r_1,r_2]$ where $\hat V=V$. Then $\hat U(r_1)\le\hat U(r_1^*)=U(r_1^*)\le U(r_2^*)=\hat U(r_2^*)\le\hat U(r_2)$.
+
+\emph{$G\le W$ on $\GL$.} For fixed $\lambda_1=x$ the difference is affine in $\lambda_2\in(0,x]$, so it is enough to compare at $\lambda_2=0$ and $\lambda_2=x$, that is, to show
+\begin{equation}\label{ab}
+\hat\varphi(x)\le\varphi(x),\qquad \hat\varphi(x)+x\hat\psi(x)\le\varphi(x)+x\psi(x).
+\end{equation}
+Let $\mathsf u=\hat U-U$, $\mathsf v=\hat V-V$ and $\omega=x^2/r^2$. By \eqref{rec} the differences left minus right in \eqref{ab} are
+\[
+\frac12\int_{x_0}^x(\mathsf u+\mathsf v)\,dr,\qquad \frac12\int_{x_0}^x\big[(1+\omega)\mathsf u+(1-\omega)\mathsf v\big]dr .
+\]
+For $x>x_0$ we have $\mathsf u=-\mathsf v\le0$. The first integral is zero, and the second integrand is $-2\omega\mathsf v\le0$. For $x<x_0$ we have to show that the integrands are nonnegative for $x<r<x_0$, where $0<\omega<1$. By Lemma~\ref{UVl}, $\mathsf u=U(x_0)-U(r)\ge0$ and $\mathsf u+\mathsf v=(U+V)(x_0)-(U+V)(r)\ge0$. The second integrand is $(\mathsf u+\mathsf v)+\omega(\mathsf u-\mathsf v)$. If $\mathsf v\le0$, both terms are nonnegative. If $\mathsf v>0$, then $(1+\omega)\mathsf u$ and $(1-\omega)\mathsf v$ are nonnegative.
+
+So $G$ is quasiconvex on $\Mm$, $G\le W$ on $\GL$ and $G(F_0)=W(F_0)$.
+
+\subsection{Continuous functions}\label{sec:afflim}
+Let $\varphi$, $\psi$ be continuous and let $\varphi_n$, $\psi_n$ be the averages with $\eps_n\to0$; they converge locally uniformly on $(0,\infty)$. Let $G_n$ be the support at $F_0$ and let $R>x_0$. By Lemma~\ref{lim} it is enough to bound the corresponding functions $\hat\varphi_n$ and $\hat\psi_n$ on $(0,R]$, uniformly in $n$. By Lemma~\ref{UVl}, $\varphi_n$ is convex, so $\varphi_n'=\frac12(U_n+V_n)$ is bounded on $[x_0,R]$, and $U_n,V_n\ge0$ are bounded there too. On $(0,x_0]$, \eqref{rec} with constant $\hat U$, $\hat V$ gives
+\[
+\hat\varphi_n(x)=\varphi_n(x_0)+\varphi_n'(x_0)(x-x_0),\qquad
+\hat\psi_n(x)=\frac{x}{x_0}\psi_n(x_0)+\frac{U_n(x_0)-V_n(x_0)}2\Big(\frac x{x_0}-1\Big),
+\]
+which is bounded. On $[x_0,R]$ we have $\hat U_n,\hat V_n\ge0$ and $\hat U_n+\hat V_n=2\varphi_n'$, so the derivatives in \eqref{rec} are bounded. This proves Theorem~\ref{aff}.\hfill$\square$
+
+\section{Proof of Proposition \ref{one}}\label{sec:one}
+
+\paragraph{(i), necessity.} Let $W=\varphi(\lambda_1)+f(\det F)$ be rank-one convex.
+
+\emph{$f$ is convex.} For fixed $x>0$, $y\mapsto W(\diag(x,y))=\varphi(x)+f(xy)$ is convex on $(0,x)$. So $f$ is convex on $(0,x^2)$, and $x$ is arbitrary.
+
+\emph{$\varphi$ is convex.} We use rank-one lines on which the determinant is constant. Let $0<y<x$ and $k=\sqrt{y/x}$, and
+\[
+F_y(\tau)=\begin{pmatrix}x+\tau&k\tau\\-k\tau&y-k^2\tau\end{pmatrix}.
+\]
+The direction has determinant $-k^2+k^2=0$, and $\det F_y(\tau)=xy+\tau(y-k^2x)=xy$. So $\tau\mapsto\varphi(\lambda_1(F_y(\tau)))$ is convex on $\R$. Let $y\to0$. Then $F_y(\tau)\to\diag(x+\tau,0)$ and $\lambda_1(F_y(\tau))\to x+\tau$ for $\tau>-x$. As a pointwise limit of convex functions, $\tau\mapsto\varphi(x+\tau)$ is convex on $(-x,\infty)$.
+
+\emph{$\varphi$ is nondecreasing.} On the line $xI+\tau e_1\otimes e_2$ the determinant is $x^2$, so $\tau\mapsto\varphi(\lambda_1(\tau))$ is convex. It is even, hence nondecreasing for $\tau\ge0$. Since $\lambda_1^2+x^4/\lambda_1^2=2x^2+\tau^2$, $\lambda_1(\tau)$ increases from $x$ to $\infty$. So $\varphi$ is nondecreasing on $[x,\infty)$, and $x$ is arbitrary.
+
+\paragraph{(i), sufficiency.} If $\varphi$ is convex and nondecreasing, it has a finite limit at $0$ and extends to a convex nondecreasing function on $[0,\infty)$. So $\varphi(|F|)$ is convex on $\Mm$, and $W$ is polyconvex.
+
+\paragraph{(ii)} For $W=\psi(\lambda_2)\lambda_1+f(\det F)$ we have $W\sh=\lambda_1\psi(1/\lambda_1)+f\sh(\det F)$. By Lemma~\ref{shield} and (i), $W$ is rank-one convex if and only if $f\sh$ is convex and $r\mapsto r\psi(1/r)$ is convex and nondecreasing, and then $W$ is polyconvex. The function $r\psi(1/r)$ is convex if and only if $\psi$ is convex, and it is nondecreasing if and only if $\psi(y)/y$ is nonincreasing. \hfill$\square$
+
+\section{Verification}\label{sec:ver}
+\paragraph{Formal proof in Lean.} Theorems~\ref{main} and~\ref{crit}, Corollary~\ref{conj}, Proposition~\ref{one} and the rank-one and polyconvex versions of the Shield transformation have been proved in Lean~4 with Mathlib, without unproved assumptions beyond the three standard axioms of Lean. The formal proof of Theorem~\ref{main} has the same steps as Section~\ref{sec:main}; the text was written after it. Theorems~\ref{hom} and~\ref{aff}, Corollary~\ref{sum}, the formula $c_f=\inf_{z>0}z^2f''(z)$ for $f\in C^2$, and all statements about quasiconvexity have no formal proof. The formal statements were compared with those of the paper by Claude in a separate session, not by the author. The Lean code and the programs for the checks below are available at \url{https://github.com/ssong26/Planar_Split_Energy}.
+
+\paragraph{Computer algebra and numerical experiments.} The algebraic identities in Sections~\ref{sec:main}--\ref{sec:aff} were checked with a computer algebra system. The following floating-point experiments are not part of the proof.
+
+In each experiment the support constructed in the proof was evaluated on a grid, and we record the \emph{excess}, the largest value of support minus energy relative to the size of the energy; it should vanish up to the discretisation error.
+\begin{itemize}
+\item \emph{Theorem~\ref{main}.} For 40 random functions $h$ that satisfy \eqref{test} with $c=1$, among them functions with equality throughout, and 19 base points each, the excess was at most $2\cdot10^{-6}$. For three control functions $h$ that violate \eqref{test} in $2<t<6$ it was between $0.5$ and $1.4$.
+\item \emph{Theorem~\ref{crit}.} For 3000 random values of $(t,h',h'',c)$ the smallest second variation over all rank-one directions was computed. Its sign agreed with \eqref{test} in every case, on both sides of the threshold (relative distance at least $10^{-3}$).
+\item \emph{Corollary~\ref{conj}.} For $W_{\mathrm{smooth}}$, $W_{3b}$ and $\hat W_{3b}$ and 19 base points each the excess was at rounding level ($10^{-15}$).
+\item \emph{Theorem~\ref{hom}, $0<a<\frac12$.} For $(B_p)\sh$, $(\tilde B_p)\sh$ and one combination, with $p=1.2$, $1.5$, $1.8$, \eqref{qc} was evaluated for piecewise smooth maps that collapse a segment to a point. It held in all 54 cases.
+\item \emph{Proposition~\ref{homp}.} Random functions $\eta$ satisfying the rank-one conditions were used, for nine degrees $p$ between $1$ and $6$, with $\eta(1)$ positive, zero and negative. In the cases that need no integration in the proof the excess is $6\cdot10^{-4}$ on a grid with step $1/4000$ and $1.5\cdot10^{-4}$ with step $1/16000$. Cases C1 and C2 were sampled mainly at $p=2.3,3,4,6$. In Case C1 the excess is at rounding level. In Case C2, at 184 base points, it is $5\cdot10^{-4}$ and falls to $2\cdot10^{-5}$ when the two grids for the radial integral are refined four times; $\kappa$ was increasing in every run.
+\item \emph{Theorem~\ref{aff}.} For 100 random pairs $(U,V)$ with $V$ not monotone and 9 base points each, the excess was at most $2\cdot10^{-11}$. For control pairs with decreasing $U$ it was up to $4\cdot10^{-2}$.
+\end{itemize}
+
+\section*{Human and AI contributions}
+This paper continues two earlier studies by the author of Morrey's question for isotropic energies: a counterexample in three dimensions \cite{Song3D}, and a family of quasiconvex functions on $2\times2$ matrices that are not polyconvex \cite{SongS}. After these, the author wanted to collect and extend the more general two-dimensional results, set the direction of the work, and asked whether the results could be strengthened. The mathematics was found by AI systems. Claude Opus 5.6 (Anthropic) found the proofs of Theorems~\ref{main}, \ref{crit}, \ref{hom} and~\ref{aff}, wrote the programs and the Lean proofs, searched the literature and drafted the manuscript; the proof of Theorem~\ref{hom} adapts the method of Vu-Le \cite{VuLe}. Proposition~\ref{one} was proposed and first proved by Gemini Neon (Google); the proof given here is due to Claude. A test of the full text of an earlier version by GPT-6.3 Astra Light (OpenAI, in Codex) found no error in the theorems. It contributed the extension of Theorem~\ref{hom} to positive Jacobians for $0<a<\frac12$ and the counterexamples for $a\le0$, Corollary~\ref{sum}, the example of a polyconvex energy with non-convex $f$, and the observation that the two printed formulas for $W_{3b}$ differ. Claude checked these additions and wrote them up.
+
+The proofs were reviewed by Claude in separate sessions and by Gemini Neon. These reviews found no false statement in the theorems. They found that the case of convex $h$ was already known \cite{AFGKK}, and they found missing steps, which have been added.
+
+The author read the whole paper with the assistance of GPT-6.2 Sol Instant (OpenAI), checked its logic and its statements, and repeatedly questioned the AI systems about parts of the argument. The author's attention was on how the mathematical parts fit together; the author did not rederive the details. The paper has not been peer reviewed. The author takes responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{Agazzi} A. Agazzi, K. Astala, R. Ba\~nuelos, G. Bruno, G. Cassese, D. Faraco, A. Guerra, M. Hormozi, B. Kirchheim, A. Koski, V. Kova\v{c}, J. Kristensen, F. Pasqualotto, I. Prause, E. Saksman, V. \v{S}ver\'ak, L. Sz\'ekelyhidi, R. Tione, A. Volberg, H. Yang, Sharp higher integrability theory, Part I: The $L^p$-norm of the Beurling--Ahlfors transform, preprint, \href{https://arxiv.org/abs/2609.28311}{arXiv:2609.28311} (2026).
+\bibitem{AFGKK} K. Astala, D. Faraco, A. Guerra, A. Koski, J. Kristensen, The local Burkholder functional, quasiconvexity and geometric function theory, preprint, \href{https://arxiv.org/abs/2309.03495}{arXiv:2309.03495} (2023).
+\bibitem{Ball} J. M. Ball, Convexity conditions and existence theorems in nonlinear elasticity, Arch. Rational Mech. Anal. 63 (1976/77), 337--403. \href{https://doi.org/10.1007/BF00279992}{doi:10.1007/BF00279992}.
+\bibitem{BM} M. Barchiesi, C. Mantegazza, Quasiconvexity and polyconvexity of homogeneous isotropic integrands in the plane, preprint, \href{https://hexagonmath.org/2612.04774}{hexagonmath.org/2612.04774} (2026).
+\bibitem{BP} G. Bruno, F. Pasqualotto, Quasiconvexity for the Dacorogna--Marcellini energy, preprint, \href{https://arxiv.org/abs/2608.06367}{arXiv:2608.06367} (2026).
+\bibitem{CT} P. Cardaliaguet, R. Tahraoui, Equivalence between rank-one convexity and polyconvexity for isotropic sets of $\R^{2\times2}$ (Part I), Nonlinear Anal. 50 (2002), 1179--1199. \href{https://doi.org/10.1016/S0362-546X(01)00807-0}{doi:10.1016/S0362-546X(01)00807-0}.
+\bibitem{CDMR} S. Conti, C. De Lellis, S. M\"uller, M. Romeo, Polyconvexity equals rank-one convexity for connected isotropic sets in $\mathbb M^{2\times2}$, C. R. Math. Acad. Sci. Paris 337 (2003), 233--238. \href{https://doi.org/10.1016/S1631-073X(03)00333-9}{doi:10.1016/S1631-073X(03)00333-9}.
+\bibitem{Dac95} B. Dacorogna, On rank one convex functions which are homogeneous of degree one, in: Calculus of Variations, Applications and Computations (Pont-\`a-Mousson, 1994), Pitman Res. Notes Math. Ser. 326, Longman, 1995, 84--99.
+\bibitem{GMN} I.-D. Ghiba, R. J. Martin, P. Neff, Rank-one convexity implies polyconvexity in isotropic planar incompressible elasticity, J. Math. Pures Appl. 116 (2018), 88--104. \href{https://doi.org/10.1016/j.matpur.2018.06.009}{doi:10.1016/j.matpur.2018.06.009}.
+\bibitem{GK} A. Guerra, J. Kristensen, Automatic quasiconvexity of homogeneous isotropic rank-one convex integrands, Arch. Ration. Mech. Anal. 245 (2022), 479--500. \href{https://doi.org/10.1007/s00205-022-01792-2}{doi:10.1007/s00205-022-01792-2}.
+\bibitem{KS} J. K. Knowles, E. Sternberg, On the failure of ellipticity of the equations for finite elastostatic plane strain, Arch. Rational Mech. Anal. 63 (1976), 321--336. \href{https://doi.org/10.1007/BF00279991}{doi:10.1007/BF00279991}.
+\bibitem{MGN} R. J. Martin, I.-D. Ghiba, P. Neff, Rank-one convexity implies polyconvexity for isotropic, objective and isochoric elastic energies in the two-dimensional case, Proc. Roy. Soc. Edinburgh Sect. A 147 (2017), 571--597. \href{https://doi.org/10.1017/S0308210516000275}{doi:10.1017/S0308210516000275}.
+\bibitem{MVSN} R. J. Martin, J. Voss, O. Sander, P. Neff, Remarks on rank-one convexity and quasiconvexity for planar functions with an additive volumetric--isochoric split, PAMM 22 (2023), e202200185. \href{https://doi.org/10.1002/pamm.202200185}{doi:10.1002/pamm.202200185}.
+\bibitem{Morrey} C. B. Morrey, Quasi-convexity and the lower semicontinuity of multiple integrals, Pacific J. Math. 2 (1952), 25--53. \href{https://doi.org/10.2140/pjm.1952.2.25}{doi:10.2140/pjm.1952.2.25}.
+\bibitem{Song3D} S. Song, Rank-one convexity does not imply quasiconvexity for isotropic energies in three dimensions: compressible and incompressible elasticity, preprint, Zenodo, \href{https://doi.org/10.5281/zenodo.25591723}{doi:10.5281/zenodo.25591723} (2026).
+\bibitem{SongS} S. Song, A family of isotropic quasiconvex functions on $2\times2$ matrices that are not polyconvex, preprint, Zenodo, \href{https://doi.org/10.5281/zenodo.25773131}{doi:10.5281/zenodo.25773131} (2026).
+\bibitem{Sverak} V. \v{S}ver\'ak, Rank-one convexity does not imply quasiconvexity, Proc. Roy. Soc. Edinburgh Sect. A 120 (1992), 185--189.
+\bibitem{VMGN} J. Voss, R. J. Martin, I.-D. Ghiba, P. Neff, Morrey's conjecture for the planar volumetric--isochoric split: least rank-one convex energy functions, J. Nonlinear Sci. 32 (2022), 76. \href{https://doi.org/10.1007/s00332-022-09827-4}{doi:10.1007/s00332-022-09827-4}; section and formula numbers refer to \href{https://arxiv.org/abs/2106.11887}{arXiv:2106.11887v2}.
+\bibitem{VuLe} T.-A. Vu-Le, \emph{lean4-morrey}: Morrey's problem in Lean, software and notes, \url{https://github.com/vltanh/lean4-morrey} (2026).
+\end{thebibliography}
+\end{document}

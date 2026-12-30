@@ -1,0 +1,7 @@
+hom 1<=p<2 A 369 base points, max 2.1e-13
+hom 1<=p<2 B 159 base points, max 6.0e-04
+hom C2: largest relative decrease of kappa 1 base points, max -6.2e-21
+hom p=2 132 base points, max 2.3e-13
+hom p>2 A 287 base points, max 2.1e-13
+hom p>2 B 239 base points, max 2.4e-05
+hom p>2 C2 1 base points, max 1.2e-04

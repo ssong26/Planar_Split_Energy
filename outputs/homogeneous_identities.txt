@@ -1,0 +1,38 @@
+ok   A 
+ok   B 
+ok   BE 
+ok   C 
+ok   q value e=1 
+ok   q_x e=1 
+ok   q_y e=1 
+ok   onsphere e=1 
+ok   st e=1 
+ok   id1 
+ok   alpha e=1 
+ok   q value e=-1 
+ok   q_x e=-1 
+ok   q_y e=-1 
+ok   onsphere e=-1 
+ok   st e=-1 
+ok   b-2k 
+ok   b-2tk 
+ok   A formula 
+ok   disc 
+ok   Q at s=t 
+ok   A-kt 
+ok   case B, H>=0 
+ok   case B, H<0 
+ok   r4 limit 
+ok   c-(p-1)eta1 
+ok   M'=-kappa S' 
+ok   vhat'=2S kappa' 
+ok   x',D' 
+ok   I' 
+ok   N(0) 
+ok   def c 
+ok   B_p, p>2 
+ok   B_p, p<2 
+ok   log example 
+ok   hinge e=1 
+ok   hinge e=-1 
+ALL OK

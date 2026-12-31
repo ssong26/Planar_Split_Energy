@@ -3,7 +3,7 @@
 [![Verify](https://github.com/ssong26/Planar_Split_Energy/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/ssong26/Planar_Split_Energy/actions/workflows/verify.yml?query=branch%3Amain)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25809010-blue)](https://doi.org/10.5281/zenodo.25809010)
 
-Siyuan Song. Paper: [`paper/split_paper.pdf`](paper/split_paper.pdf), source [`paper/split_paper.tex`](paper/split_paper.tex). Archived at Zenodo: [doi:10.5281/zenodo.25809010](https://doi.org/10.5281/zenodo.25809010).
+Siyuan Song. Paper: [`paper/split_paper.pdf`](paper/split_paper.pdf), source [`paper/split_paper.tex`](paper/split_paper.tex). Version 1.0.1. Version 1.0.0 is archived at Zenodo: [doi:10.5281/zenodo.25809010](https://doi.org/10.5281/zenodo.25809010).
 
 ## Results
 
@@ -16,6 +16,11 @@ Let λ₁ ≥ λ₂ > 0 be the singular values of a real 2×2 matrix F with det 
 - **Theorem 1.6.** The same holds for energies that are affine in one of the two singular values.
 
 The results do not decide Morrey's question whether rank-one convexity implies quasiconvexity for 2×2 matrices.
+
+## Versions
+
+- **1.0.1** (2026-12-31): all theorems are unchanged. Missing hypotheses and reasons were added in the proofs: polyconvex functions on GL⁺(2) are bounded from below on bounded sets (Lemma 2.1(e)); the smoothed energies are smooth also at conformal matrices (Section 2.4); polyconvexity on all of ℝ²ˣ² is defined (Section 2.7); and shorter additions of the same kind. The descriptions of the numerical experiments in Section 13 are more precise. Lean code and programs are unchanged.
+- **1.0.0** (2026-12-30): first version.
 
 ## Contents
 
